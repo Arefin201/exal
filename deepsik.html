@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Mastery Hub - Complete Learning Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --excel-green: #217346;
+            --excel-light-green: #e7f4e4;
+            --excel-dark-green: #1a5c38;
+            --excel-blue: #1f5aa3;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .excel-header {
+            background: linear-gradient(135deg, var(--excel-green), var(--excel-dark-green));
+        }
+        .module-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--excel-green);
+        }
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(33, 115, 70, 0.15);
+        }
+        .active-module {
+            background-color: var(--excel-light-green);
+            border-left: 4px solid var(--excel-dark-green);
+        }
+        .excel-formula {
+            background-color: #f8f9fa;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid var(--excel-green);
+        }
+        .sidebar {
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        .topic-badge {
+            background: linear-gradient(135deg, var(--excel-blue), #2d7dd2);
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                height: auto;
+            }
+        }
+        .chart-container {
+            background: linear-gradient(to bottom right, #f8fafc, #e2e8f0);
+        }
+        .dashboard-preview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .vba-code {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="excel-header text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-file-excel text-4xl mr-3"></i>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold">Excel Mastery Hub</h1>
+                        <p class="text-excel-light-green text-sm">Complete Learning Guide with 20 Modules</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="downloadPracticeFiles()" class="bg-white text-excel-green font-semibold py-2 px-4 rounded-lg hover:bg-gray-100 transition flex items-center">
+                        <i class="fas fa-download mr-2"></i>Practice Files
+                    </button>
+                    <div class="hidden md:flex items-center space-x-2">
+                        <span class="bg-excel-dark-green py-1 px-3 rounded-full text-sm">20 Modules</span>
+                        <span class="bg-excel-blue py-1 px-3 rounded-full text-sm">200+ Topics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-6">
+        <div class="flex flex-col lg:flex-row gap-6">
+            <!-- Sidebar with Modules -->
+            <aside class="lg:w-1/4 bg-white rounded-xl shadow-md p-4 sidebar">
+                <div class="mb-6">
+                    <h2 class="text-xl font-bold text-excel-green mb-4 flex items-center">
+                        <i class="fas fa-list-ol mr-2"></i> Excel Learning Path
+                    </h2>
+                    <div class="relative">
+                        <input type="text" id="module-search" placeholder="Search module or topic..." class="w-full p-3 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-excel-green">
+                        <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i>
+                    </div>
+                </div>
+                
+                <div class="space-y-2" id="module-list">
+                    <!-- Modules will be dynamically inserted here -->
+                </div>
+                
+                <div class="mt-8 p-4 bg-excel-light-green rounded-lg">
+                    <h3 class="font-bold text-excel-dark-green mb-2">Learning Progress</h3>
+                    <div class="mb-3">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Overall Progress</span>
+                            <span id="overall-progress">8%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div id="progress-bar" class="bg-excel-green h-2 rounded-full" style="width: 8%"></div>
+                        </div>
+                    </div>
+                    <div class="text-sm">
+                        <div class="flex justify-between mb-1">
+                            <span>Modules Completed</span>
+                            <span id="completed-modules">0/20</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Examples Viewed</span>
+                            <span id="viewed-examples">0</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="lg:w-3/4">
+                <!-- Module Title and Progress -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <div>
+                            <span class="inline-block topic-badge text-white text-xs font-semibold py-1 px-3 rounded-full mb-2">Module <span id="current-module-number">1</span>/20</span>
+                            <h2 id="module-title" class="text-2xl font-bold text-gray-800">Basics & Data Handling</h2>
+                        </div>
+                        <div class="flex items-center mt-2 md:mt-0">
+                            <div class="mr-4">
+                                <span class="text-sm text-gray-600">Module Progress: </span>
+                                <span class="font-bold text-excel-green">3/12</span>
+                            </div>
+                            <div class="w-32 bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-excel-green h-2.5 rounded-full" style="width: 25%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p id="module-description" class="text-gray-600 mb-6">Learn the Excel interface, workbook/worksheet basics, data input, cell formatting, and essential shortcuts. Create invoices and sales reports with practical examples.</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">Beginner</span>
+                        <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">12 Topics</span>
+                        <span class="bg-purple-100 text-purple-800 text-sm font-medium px-3 py-1 rounded-full">15 Examples</span>
+                        <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-3 py-1 rounded-full">2h 30m</span>
+                        <button onclick="markModuleComplete()" id="complete-btn" class="ml-auto bg-excel-green text-white text-sm font-medium px-4 py-1 rounded-full hover:bg-excel-dark-green transition">
+                            <i class="fas fa-check-circle mr-1"></i> Mark Complete
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Topics List -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-chapters text-excel-green mr-2"></i> Topics in this Module
+                        </h3>
+                        <span class="text-sm text-gray-500" id="topics-count">12 topics</span>
+                    </div>
+                    <div id="topics-list" class="space-y-3">
+                        <!-- Topics will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <!-- Example Content -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 flex items-center">
+                                <i class="fas fa-lightbulb text-yellow-500 mr-2"></i> Practical Example
+                            </h3>
+                            <p class="text-gray-600 text-sm mt-1" id="example-counter">Example 1 of 3 in this module</p>
+                        </div>
+                        <div class="flex space-x-2 mt-3 md:mt-0">
+                            <button id="prev-example-btn" class="bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg hover:bg-gray-300 transition flex items-center">
+                                <i class="fas fa-arrow-left mr-2"></i> Previous
+                            </button>
+                            <button id="next-example-btn" class="bg-excel-green text-white font-medium py-2 px-4 rounded-lg hover:bg-excel-dark-green transition flex items-center">
+                                Next Example <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="example-content">
+                        <!-- Example content will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <a href="#" class="bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition flex items-center">
+                        <div class="bg-excel-light-green p-3 rounded-lg mr-4">
+                            <i class="fas fa-file-download text-excel-green text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Download Templates</h4>
+                            <p class="text-sm text-gray-600">5000+ Excel templates</p>
+                        </div>
+                    </a>
+                    <a href="#" class="bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition flex items-center">
+                        <div class="bg-blue-50 p-3 rounded-lg mr-4">
+                            <i class="fas fa-video text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Video Tutorials</h4>
+                            <p class="text-sm text-gray-600">Step-by-step guides</p>
+                        </div>
+                    </a>
+                    <a href="#" class="bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition flex items-center">
+                        <div class="bg-purple-50 p-3 rounded-lg mr-4">
+                            <i class="fas fa-tasks text-purple-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Take Quiz</h4>
+                            <p class="text-sm text-gray-600">Test your knowledge</p>
+                        </div>
+                    </a>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12 py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-file-excel text-3xl text-excel-green mr-3"></i>
+                        <span class="text-2xl font-bold">Excel Mastery Hub</span>
+                    </div>
+                    <p class="text-gray-400">Complete Excel learning guide with all 20 modules and practical examples.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">All Modules</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Practice Files</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Excel Templates</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Certificate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Popular Modules</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Module 9: Pivot Tables</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Module 4: Functions</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Module 5: Lookup</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Module 19: Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition text-2xl">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition text-2xl">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition text-2xl">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition text-2xl">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 text-sm">Support: support@excelhub.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Excel Mastery Hub. All rights reserved. | Complete Excel Learning Platform</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Complete Module Data Structure with all 20 modules
+        const modules = [
+            {
+                id: 1,
+                title: "Basics & Data Handling",
+                description: "Learn the Excel interface, workbook/worksheet basics, data input, cell formatting, and essential shortcuts. Create invoices and sales reports with practical examples.",
+                topics: [
+                    "Excel Interface",
+                    "Workbook এবং Worksheet কী?",
+                    "Data Input ও Cell Formatting",
+                    "Excel Shortcut Keys",
+                    "Creating Invoices or Sales Reports",
+                    "Cut, Copy, Paste, Paste Special",
+                    "Move Or Copy (Tab and Sheets)",
+                    "Insert ও Delete",
+                    "Find & Replace, Go to Special",
+                    "Flash Fill ও Autofill ব্যবহার",
+                    "Date এবং Serial No Insert টেকনিক",
+                    "Freeze Panes ও Split"
+                ],
+                level: "Beginner",
+                topicsCount: 12,
+                examplesCount: 8,
+                duration: "2h 30m",
+                completed: false
+            },
+            {
+                id: 2,
+                title: "Print & Page Setup",
+                description: "Master printing and page setup options in Excel for professional document output.",
+                topics: [
+                    "Page Layout View এবং Print Preview",
+                    "Orientation, Size, Margins",
+                    "Set Print Area",
+                    "Fit Sheet to One Page",
+                    "Page Break এবং Print Titles",
+                    "Header/Footer, Watermarks, Page No",
+                    "Multiple Sheets একসাথে প্রিন্ট করা"
+                ],
+                level: "Beginner",
+                topicsCount: 7,
+                examplesCount: 5,
+                duration: "1h 30m",
+                completed: false
+            },
+            {
+                id: 3,
+                title: "Cell References & Basics Functions",
+                description: "Understand different types of cell references and master basic Excel functions for calculations.",
+                topics: [
+                    "Relative Cell Reference (A1, B2...)",
+                    "Absolute Cell Reference ($A$1, $B$2...)",
+                    "Mixed Cell Reference (A$1, $A1)",
+                    "Cell Reference-এর ব্যবহার কবে কোথায়?",
+                    "Practical Examples: Discount, Commission Calculation",
+                    "ফর্মুলা র্মু কীভাবে কাজ করে?",
+                    "Basic Arithmetic (+, -, *, /)",
+                    "Rand between, Sum, Average, Min, Max, Count, Counta, Small, Large, Product, Indirect, Rank, Upper, Lower, Proper"
+                ],
+                level: "Beginner",
+                topicsCount: 8,
+                examplesCount: 10,
+                duration: "3h",
+                completed: false
+            },
+            {
+                id: 4,
+                title: "Logic & Text Functions Mastery",
+                description: "Master logical and text functions for data manipulation and decision-making in Excel.",
+                topics: [
+                    "If, Else, And, Or, Not, IFS",
+                    "Nested If, Switch, If Error",
+                    "Isnumber, Istext, IsBlank",
+                    "Sumif, Sumifs, Countif, Countifs, AVERAGEIFS",
+                    "Dsum, Dcount",
+                    "Concatenate, Left, Right, Mid",
+                    "Len, Find, Clean, Trim, Indirect",
+                    "For / For Each Loop",
+                    "MsgBox, InputBox",
+                    "VBA দিয়ে Sheet Automation",
+                    "TextJoin, Textsplit, Textafter, Textbefore, Text Function",
+                    "ToCol, ToRow, ByRow, ByCol, ChooseCol, ChooseRow",
+                    "Time Calculation and Time Function",
+                    "Today, Now, Yearfrc, Datedif, Year, Month, Day, Date, Edate, Eomonth, Workday.Intl, Weekday",
+                    "Real-World Examples",
+                    "IFERROR"
+                ],
+                level: "Intermediate",
+                topicsCount: 16,
+                examplesCount: 15,
+                duration: "4h 30m",
+                completed: false
+            },
+            {
+                id: 5,
+                title: "Lookup Functions & Dynamic Tools",
+                description: "Master lookup functions and dynamic tools for data retrieval and analysis.",
+                topics: [
+                    "Lookup, Vlookup, Hlookup",
+                    "Xlookup (Modern Excel Lookup)",
+                    "Vlookup and Xlookup Examples",
+                    "Dget Function",
+                    "Index And Match",
+                    "Choose, Offset and Take",
+                    "Real-World Examples"
+                ],
+                level: "Intermediate",
+                topicsCount: 7,
+                examplesCount: 12,
+                duration: "3h 15m",
+                completed: false
+            },
+            {
+                id: 6,
+                title: "Sorting, Filtering, Grouping, Protection & Analysis",
+                description: "Learn data organization, protection, and analysis tools in Excel.",
+                topics: [
+                    "Sorting (Single Level & Multi-Level)",
+                    "Filtering (Basic & Advanced)",
+                    "Text, Number & Date Filters",
+                    "Filter By Cell Color or Font Color",
+                    "Custom Filters with Conditions",
+                    "Grouping And Ungrouping Data",
+                    "Subtotals With Automatic Grouping",
+                    "Expand/Collapse Grouped Sections",
+                    "Subtotal, GroupBy and Aggregate Function",
+                    "Real-World Examples",
+                    "শীট ও ওয়ার্কবুর্ক ক পাসওয়ার্ড দিয়ে সুরক্ষা",
+                    "নির্দিষ্ট রেঞ্জ লক/আনলক করা",
+                    "ফর্মুলা র্মু লক করে রক্ষা করা",
+                    "What-If Analysis: Scenario Manager, Goal Seek"
+                ],
+                level: "Intermediate",
+                topicsCount: 14,
+                examplesCount: 10,
+                duration: "3h 45m",
+                completed: false
+            },
+            {
+                id: 7,
+                title: "Conditional Formatting & Validation",
+                description: "Master conditional formatting and data validation for better data visualization and accuracy.",
+                topics: [
+                    "Applying Built-In Rules",
+                    "Highlighting Duplicate & Unique Values",
+                    "Using Data Bars",
+                    "Applying Color Scales",
+                    "Utilizing Icon Sets",
+                    "Conditional Formatting with Formulas (AND, OR)",
+                    "Multiple Condition Formatting",
+                    "Managing & Clearing Rules",
+                    "Real-World Use Cases",
+                    "Drop-down List Creation (Static & Dynamic)",
+                    "Number, Date & Text Length Restriction",
+                    "Custom Formula Validation",
+                    "Dependent Drop-down Lists",
+                    "Preventing Duplicate Entries",
+                    "Input Messages & Error Alerts",
+                    "Named Ranges for Validation",
+                    "Conditional Input Based on Other Cells",
+                    "Validation with Conditional Formatting",
+                    "Apply, Edit & Remove Validation Rules"
+                ],
+                level: "Intermediate",
+                topicsCount: 19,
+                examplesCount: 14,
+                duration: "4h",
+                completed: false
+            },
+            {
+                id: 8,
+                title: "Hyperlink & Data Visualization",
+                description: "Learn to create hyperlinks and visualize data with charts and sparklines.",
+                topics: [
+                    "Hyperlink কী এবং এর ব্যবহার",
+                    "Excel-এ Hyperlink তৈরি করার পদ্ধতি",
+                    "ওয়েবসাইট, ফাইল, এবং ইমেইলে লিংক দেওয়া",
+                    "একই ফাইলে Sheet বা Cell-এ লিংক করা",
+                    "Table of Contents তৈরি করার জন্য Hyperlink ব্যবহার",
+                    "Hyperlink Edit ও Remove করা",
+                    "Hyperlink-এর নিরাপত্তা বিষয়ক সতর্কতা র্ক",
+                    "Column চার্ট, Line চার্ট, Pie চার্ট, Bar চার্ট",
+                    "Area চার্ট, Scatter Plot, Combo চার্ট",
+                    "Histogram, Waterfall চার্ট",
+                    "ডিজাইন ও ফরম্যাটিং: কাস্টমাইজ",
+                    "Sparklines",
+                    "Real-World Examples"
+                ],
+                level: "Intermediate",
+                topicsCount: 13,
+                examplesCount: 11,
+                duration: "3h 30m",
+                completed: false
+            },
+            {
+                id: 9,
+                title: "Pivot Table & Advanced Analysis",
+                description: "Master Pivot Tables for advanced data analysis and reporting.",
+                topics: [
+                    "Pivot Table Introduction",
+                    "Creating A Basic Pivot Table",
+                    "Pivot Table Field List Explained",
+                    "Rearranging Row & Column Fields",
+                    "Adding Values and Summarizing Data",
+                    "Changing Summary Functions (Sum, Count, Average, Etc.)",
+                    "Grouping Data (By Date, Numbers, Or Text)",
+                    "Using Label Filters and Value Filters",
+                    "Sorting Pivot Table Data",
+                    "Using Slicers and Timeline",
+                    "Drill Down (Double-Click to View Underlying Data)",
+                    "Show Values As",
+                    "Calculated Fields and Calculated Items",
+                    "Refreshing Pivot Table Data",
+                    "Connecting Pivot Table to Dynamic Data Range",
+                    "Using Tables as Pivot Data Source",
+                    "Creating Pivot Table from Multiple Sheets",
+                    "Changing Pivot Table Layout and Design",
+                    "Creating Pivot Charts from Pivot Table",
+                    "Grouping Dates into Months, Quarters, And Years",
+                    "Managing Multiple Pivot Tables on the Same Report",
+                    "Using Power Pivot with Pivot Table",
+                    "Best Practices for Large Data Sets",
+                    "Real-Life Scenarios with Pivot Table"
+                ],
+                level: "Advanced",
+                topicsCount: 24,
+                examplesCount: 18,
+                duration: "5h 30m",
+                completed: false
+            },
+            {
+                id: 10,
+                title: "Excel Automation",
+                description: "Learn to automate Excel tasks using Macros and VBA.",
+                topics: [
+                    "Macros কী ও কিভাবে কাজ করে?",
+                    "Macro record",
+                    "Buttons, dropdown",
+                    "Record Macro & Run",
+                    "Vba Overview (Basic Introduction)",
+                    "Control Groups (Buttons, Dropdown)"
+                ],
+                level: "Advanced",
+                topicsCount: 6,
+                examplesCount: 8,
+                duration: "2h 45m",
+                completed: false
+            },
+            {
+                id: 11,
+                title: "Excel-এ AI এর ব্যবহার",
+                description: "Learn to use AI features in Excel and integrate AI tools for automation.",
+                topics: [
+                    "Excel এর মধ্যে Ai-চালিত ফিচারসমূহ (Ideas, Data Types, Smart Lookup)",
+                    "Chatgpt/Ai Tools দিয়ে Excel Task Automation",
+                    "Ai দিয়ে রিপোর্ট লেখা ও ডেটা ব্যাখ্যা",
+                    "Module 12.Excel for HREmployee Database তৈরি ও Maintain",
+                    "Attendance Tracker & Leave Management Sheet",
+                    "Payroll Calculation: Basic Salary, Allowance, Bonus",
+                    "Overtime Calculation",
+                    "Hr-র জন্য প্রয়োজনীয় ফাংশন"
+                ],
+                level: "Advanced",
+                topicsCount: 8,
+                examplesCount: 7,
+                duration: "2h 30m",
+                completed: false
+            },
+            {
+                id: 12,
+                title: "Excel for HR",
+                description: "Excel applications for Human Resources management.",
+                topics: [
+                    "Employee Database তৈরি ও Maintain",
+                    "Attendance Tracker & Leave Management Sheet",
+                    "Payroll Calculation: Basic Salary, Allowance, Bonus",
+                    "Overtime Calculation",
+                    "Hr-র জন্য প্রয়োজনীয় ফাংশন"
+                ],
+                level: "Intermediate",
+                topicsCount: 5,
+                examplesCount: 9,
+                duration: "3h",
+                completed: false
+            },
+            {
+                id: 13,
+                title: "Excel for Accounts & Finance",
+                description: "Financial calculations and accounting applications in Excel.",
+                topics: [
+                    "Income & Expense Tracker",
+                    "Monthly Budget Sheet",
+                    "Profit & Loss Statement",
+                    "EMI, PV, FV, NPV, IRR, RATE",
+                    "Pmt: Emi বা কিস্তি হিসাব করা",
+                    "Fv: ভবিষ্যৎ মূল্যের হিসাব",
+                    "Pv: বর্তমান মূল্যের হিসাব",
+                    "Npv: নেট বর্তমান মূল্য (Investment Analysis)",
+                    "Irr: Internal Rate of Return",
+                    "Rate: কিস্তির সুদের হার নির্ণয়",
+                    "Loan Calculator তৈরির প্রজেক্ট"
+                ],
+                level: "Advanced",
+                topicsCount: 11,
+                examplesCount: 12,
+                duration: "4h",
+                completed: false
+            },
+            {
+                id: 14,
+                title: "Excel for Sales & Marketing",
+                description: "Sales tracking, forecasting, and marketing analytics in Excel.",
+                topics: [
+                    "Sales Tracker Sheet",
+                    "Target Vs Achievement Dashboard",
+                    "প্রয়োজনীয় ফাংশন",
+                    "Sales Forecasting Using Trendline & Chart"
+                ],
+                level: "Intermediate",
+                topicsCount: 4,
+                examplesCount: 8,
+                duration: "2h 15m",
+                completed: false
+            },
+            {
+                id: 15,
+                title: "Career Tips & Next Steps",
+                description: "Career guidance and next steps after mastering Excel.",
+                topics: [
+                    "Excel দিয়ে কিভাবে চাকরি পাওয়া যায়?",
+                    "Freelancing Vs Job: কোনটা আপনার জন্য উপযোগী?",
+                    "ভবিষ্যতের জন্য করণীয়: Power Bi, Sql, Ai Tools"
+                ],
+                level: "All Levels",
+                topicsCount: 3,
+                examplesCount: 5,
+                duration: "1h 30m",
+                completed: false
+            },
+            {
+                id: 16,
+                title: "Materials",
+                description: "Downloadable resources, assignments, and certification.",
+                topics: [
+                    "Practice Files",
+                    "Class-Wise Assignment",
+                    "Excel Templates (5k+)",
+                    "Add-Ins",
+                    "Final Exam",
+                    "কোর্স সার্টিফিকেট"
+                ],
+                level: "All Levels",
+                topicsCount: 6,
+                examplesCount: 0,
+                duration: "Self-paced",
+                completed: false
+            },
+            {
+                id: 17,
+                title: "Excel Tables (Corporate Essential)",
+                description: "Master Excel Tables for efficient data management.",
+                topics: [
+                    "Convert Range to Table",
+                    "Structured References",
+                    "Table with Pivot",
+                    "Dynamic Table"
+                ],
+                level: "Intermediate",
+                topicsCount: 4,
+                examplesCount: 6,
+                duration: "1h 45m",
+                completed: false
+            },
+            {
+                id: 18,
+                title: "Data Cleaning & Preparation",
+                description: "Techniques for cleaning and preparing data in Excel.",
+                topics: [
+                    "Remove Duplicates",
+                    "Text to Columns",
+                    "Flash Fill",
+                    "TRIM, CLEAN",
+                    "Handling Missing Data"
+                ],
+                level: "Intermediate",
+                topicsCount: 5,
+                examplesCount: 7,
+                duration: "2h",
+                completed: false
+            },
+            {
+                id: 19,
+                title: "Dashboard Project (Real Corporate Feel)",
+                description: "Create professional dashboards for business intelligence.",
+                topics: [
+                    "Sales Dashboard",
+                    "HR Dashboard",
+                    "Accounts Dashboard",
+                    "KPI Dashboard"
+                ],
+                level: "Advanced",
+                topicsCount: 4,
+                examplesCount: 8,
+                duration: "4h 30m",
+                completed: false
+            },
+            {
+                id: 20,
+                title: "Error Handling & Best Practice",
+                description: "Learn error handling and best practices for Excel.",
+                topics: [
+                    "Common Excel Errors",
+                    "File Size Optimization",
+                    "Performance Tips",
+                    "Corporate Formatting Rules"
+                ],
+                level: "All Levels",
+                topicsCount: 4,
+                examplesCount: 6,
+                duration: "2h",
+                completed: false
+            }
+        ];
+
+        // Comprehensive examples for each module
+        const moduleExamples = [
+            {
+                moduleId: 1,
+                examples: [
+                    {
+                        title: "Creating a Professional Sales Invoice",
+                        description: "Learn how to create a professional sales invoice using Excel's formatting tools, formulas, and layout features. This example covers cell merging, borders, number formatting, and basic calculations.",
+                        formulas: ["=B2*C2", "=SUM(D2:D10)", "=E11*0.1", "=E11+E12"],
+                        steps: [
+                            "Set up company details at the top with merged cells",
+                            "Create a table for items with columns: Description, Qty, Price, Total",
+                            "Use =B2*C2 formula to calculate line totals",
+                            "Apply currency formatting with $ or ৳ symbol",
+                            "Add borders and shading for visual separation",
+                            "Include subtotal, tax, and grand total sections",
+                            "Use SUM formula for totals: =SUM(D2:D10)",
+                            "Add signature lines and terms at the bottom"
+                        ],
+                        tip: "Use 'Format as Table' (Ctrl+T) for automatic styling and formula expansion when adding new rows.",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 flex justify-between items-center">
+                                    <span class="font-bold">INVOICE #INV-2023-001</span>
+                                    <span class="text-sm">Date: 01-Nov-2023</span>
+                                </div>
+                                <div class="p-4">
+                                    <table class="w-full border-collapse">
+                                        <thead class="bg-excel-light-green">
+                                            <tr>
+                                                <th class="border p-2 text-left">Item</th>
+                                                <th class="border p-2 text-left">Qty</th>
+                                                <th class="border p-2 text-left">Price</th>
+                                                <th class="border p-2 text-left">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="border p-2">Excel Guidebook</td>
+                                                <td class="border p-2 text-center">2</td>
+                                                <td class="border p-2 text-right">$25.00</td>
+                                                <td class="border p-2 text-right font-bold">$50.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border p-2">Online Course Access</td>
+                                                <td class="border p-2 text-center">1</td>
+                                                <td class="border p-2 text-right">$99.00</td>
+                                                <td class="border p-2 text-right font-bold">$99.00</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border p-2 font-bold" colspan="3">Subtotal</td>
+                                                <td class="border p-2 text-right font-bold">$149.00</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border p-2 font-bold" colspan="3">Tax (10%)</td>
+                                                <td class="border p-2 text-right font-bold">$14.90</td>
+                                            </tr>
+                                            <tr class="bg-green-50">
+                                                <td class="border p-2 font-bold" colspan="3">GRAND TOTAL</td>
+                                                <td class="border p-2 text-right font-bold text-green-700">$163.90</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        title: "Flash Fill for Data Formatting",
+                        description: "Use Flash Fill to automatically format and separate data without complex formulas. Perfect for cleaning messy data.",
+                        formulas: ["Ctrl+E", "Text to Columns"],
+                        steps: [
+                            "Enter sample data in column A: 'JohnDoe@gmail.com'",
+                            "In column B, type 'John' manually",
+                            "Press Ctrl+E to activate Flash Fill",
+                            "Excel will automatically fill remaining first names",
+                            "Repeat for last names in column C",
+                            "Use for dates, phone numbers, addresses",
+                            "Review results and adjust if needed"
+                        ],
+                        tip: "Flash Fill works best with consistent patterns. Provide at least 2-3 examples for best results.",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-100 px-4 py-2 font-bold">Data Cleaning with Flash Fill</div>
+                                <div class="p-4">
+                                    <table class="w-full border-collapse text-sm">
+                                        <thead class="bg-gray-200">
+                                            <tr>
+                                                <th class="border p-2">Original Email</th>
+                                                <th class="border p-2">First Name</th>
+                                                <th class="border p-2">Last Name</th>
+                                                <th class="border p-2">Domain</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="border p-2">john.doe@company.com</td>
+                                                <td class="border p-2 bg-green-50">John</td>
+                                                <td class="border p-2 bg-green-50">Doe</td>
+                                                <td class="border p-2 bg-green-50">company.com</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border p-2">jane.smith@business.org</td>
+                                                <td class="border p-2">Jane</td>
+                                                <td class="border p-2">Smith</td>
+                                                <td class="border p-2">business.org</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border p-2">robert.j@example.net</td>
+                                                <td class="border p-2">Robert</td>
+                                                <td class="border p-2">J</td>
+                                                <td class="border p-2">example.net</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded text-sm">
+                                        <strong>Flash Fill Tip:</strong> After typing the first example, press <kbd class="px-2 py-1 bg-gray-200 rounded">Ctrl</kbd> + <kbd class="px-2 py-1 bg-gray-200 rounded">E</kbd> to auto-fill the rest
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                moduleId: 2,
+                examples: [
+                    {
+                        title: "Professional Report Printing Setup",
+                        description: "Configure page setup for professional-looking printed reports with headers, footers, and proper margins.",
+                        formulas: ["Page Break Preview", "Print Titles", "Header/Footer"],
+                        steps: [
+                            "Set margins to Normal or Custom for optimal spacing",
+                            "Define print area to include only relevant data",
+                            "Use 'Print Titles' to repeat headers on each page",
+                            "Insert manual page breaks at logical sections",
+                            "Add header with company logo and document title",
+                            "Add footer with page numbers and date",
+                            "Use 'Fit Sheet on One Page' for summary sheets",
+                            "Preview before printing to check layout"
+                        ],
+                        tip: "Use Page Break Preview (View tab) to visually adjust where pages break.",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 text-center font-bold">
+                                    Page Setup Example
+                                </div>
+                                <div class="p-4">
+                                    <div class="grid grid-cols-2 gap-4 mb-4">
+                                        <div class="border p-3 rounded">
+                                            <div class="font-bold mb-2">Margins</div>
+                                            <div class="text-sm">
+                                                <div>Top: 0.75"</div>
+                                                <div>Bottom: 0.75"</div>
+                                                <div>Left: 0.7"</div>
+                                                <div>Right: 0.7"</div>
+                                            </div>
+                                        </div>
+                                        <div class="border p-3 rounded">
+                                            <div class="font-bold mb-2">Orientation</div>
+                                            <div class="text-sm">
+                                                <div class="flex items-center">
+                                                    <div class="w-6 h-8 border-2 border-blue-500 mr-2"></div>
+                                                    <span>Portrait</span>
+                                                </div>
+                                                <div class="flex items-center mt-2">
+                                                    <div class="w-8 h-6 border-2 border-gray-300 mr-2"></div>
+                                                    <span class="text-gray-500">Landscape</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="border p-3 rounded mb-3">
+                                        <div class="font-bold mb-2">Header/Footer</div>
+                                        <div class="text-sm space-y-1">
+                                            <div class="flex justify-between border-b pb-1">
+                                                <span>Left Header:</span>
+                                                <span class="font-medium">Company Logo</span>
+                                            </div>
+                                            <div class="flex justify-between border-b pb-1">
+                                                <span>Center Header:</span>
+                                                <span class="font-medium">Monthly Sales Report</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>Footer:</span>
+                                                <span class="font-medium">Page &[Page] of &[Pages]</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                moduleId: 3,
+                examples: [
+                    {
+                        title: "Commission Calculation with Mixed References",
+                        description: "Calculate sales commissions using mixed cell references in a commission rate table.",
+                        formulas: ["=$B$2*C3", "=SUM(D2:D10)", "=B4*$C$3"],
+                        steps: [
+                            "Set up commission rate table with products and tiers",
+                            "Use absolute references ($) for fixed commission rates",
+                            "Use mixed references for row or column locking",
+                            "Apply formula across commission calculation table",
+                            "Test formula by changing values in rate table",
+                            "Use named ranges for better readability",
+                            "Add conditional formatting for high commissions"
+                        ],
+                        tip: "Press F4 while editing a cell reference to cycle through reference types (relative → absolute → mixed).",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 text-center font-bold">
+                                    Commission Calculation Table
+                                </div>
+                                <div class="p-4 overflow-x-auto">
+                                    <table class="min-w-full border-collapse text-sm">
+                                        <thead class="bg-excel-light-green">
+                                            <tr>
+                                                <th class="border p-2">Salesperson</th>
+                                                <th class="border p-2">Product A</th>
+                                                <th class="border p-2">Product B</th>
+                                                <th class="border p-2">Product C</th>
+                                                <th class="border p-2 bg-blue-100">Total Commission</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="border p-2 font-medium">John</td>
+                                                <td class="border p-2">$500 <span class="text-gray-500 text-xs">× 5%</span></td>
+                                                <td class="border p-2">$300 <span class="text-gray-500 text-xs">× 7%</span></td>
+                                                <td class="border p-2">$200 <span class="text-gray-500 text-xs">× 4%</span></td>
+                                                <td class="border p-2 bg-blue-50 font-bold">$61.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border p-2 font-medium">Sarah</td>
+                                                <td class="border p-2">$800 <span class="text-gray-500 text-xs">× 5%</span></td>
+                                                <td class="border p-2">$400 <span class="text-gray-500 text-xs">× 7%</span></td>
+                                                <td class="border p-2">$100 <span class="text-gray-500 text-xs">× 4%</span></td>
+                                                <td class="border p-2 bg-blue-50 font-bold">$72.00</td>
+                                            </tr>
+                                            <tr class="bg-gray-100">
+                                                <td class="border p-2 font-bold" colspan="4">Commission Rates (Absolute References)</td>
+                                                <td class="border p-2 font-bold text-green-700">=B2*$C$1</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="mt-4 p-3 bg-gray-100 rounded border">
+                                        <div class="font-bold mb-1">Formula Examples:</div>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                                            <div class="excel-formula p-2"><code>=$B$2*C3</code> <span class="text-gray-600">// Absolute column, relative row</span></div>
+                                            <div class="excel-formula p-2"><code>=B4*$C$3</code> <span class="text-gray-600">// Relative column, absolute row</span></div>
+                                            <div class="excel-formula p-2"><code>=$B$2*$C$3</code> <span class="text-gray-600">// Absolute both</span></div>
+                                            <div class="excel-formula p-2"><code>=B2*C3</code> <span class="text-gray-600">// Relative both</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                moduleId: 4,
+                examples: [
+                    {
+                        title: "Nested IF for Grade Calculation",
+                        description: "Use nested IF functions to calculate letter grades based on score ranges.",
+                        formulas: ["=IF(A1>=90,\"A\",IF(A1>=80,\"B\",IF(A1>=70,\"C\",IF(A1>=60,\"D\",\"F\"))))", "=IFS(A1>=90,\"A\",A1>=80,\"B\",A1>=70,\"C\",A1>=60,\"D\",TRUE,\"F\")"],
+                        steps: [
+                            "Set up student scores in column A",
+                            "Use nested IF in column B: =IF(A1>=90,\"A\",IF(A1>=80,\"B\",...))",
+                            "Alternative: Use IFS function for cleaner logic",
+                            "Add conditional formatting for different grades",
+                            "Calculate average, highest, lowest scores",
+                            "Count number of each grade using COUNTIF",
+                            "Create summary statistics"
+                        ],
+                        tip: "Use IFS function instead of nested IF for cleaner, more readable formulas (Excel 2016+).",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 text-center font-bold">
+                                    Grade Calculation with IF Functions
+                                </div>
+                                <div class="p-4">
+                                    <table class="w-full border-collapse text-sm mb-4">
+                                        <thead class="bg-excel-light-green">
+                                            <tr>
+                                                <th class="border p-2">Student</th>
+                                                <th class="border p-2">Score</th>
+                                                <th class="border p-2">Grade</th>
+                                                <th class="border p-2">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="border p-2">John</td>
+                                                <td class="border p-2 text-center">92</td>
+                                                <td class="border p-2 text-center font-bold text-green-700">A</td>
+                                                <td class="border p-2 text-center"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Pass</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border p-2">Sarah</td>
+                                                <td class="border p-2 text-center">85</td>
+                                                <td class="border p-2 text-center font-bold text-blue-700">B</td>
+                                                <td class="border p-2 text-center"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Pass</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border p-2">Mike</td>
+                                                <td class="border p-2 text-center">72</td>
+                                                <td class="border p-2 text-center font-bold text-yellow-700">C</td>
+                                                <td class="border p-2 text-center"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Pass</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border p-2">Lisa</td>
+                                                <td class="border p-2 text-center">58</td>
+                                                <td class="border p-2 text-center font-bold text-red-700">F</td>
+                                                <td class="border p-2 text-center"><span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs">Fail</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="excel-formula p-4 mb-3">
+                                        <div class="font-bold text-sm mb-1">Nested IF Formula:</div>
+                                        <code>=IF(A2>=90,"A",IF(A2>=80,"B",IF(A2>=70,"C",IF(A2>=60,"D","F"))))</code>
+                                    </div>
+                                    <div class="excel-formula p-4">
+                                        <div class="font-bold text-sm mb-1">Modern IFS Formula:</div>
+                                        <code>=IFS(A2>=90,"A",A2>=80,"B",A2>=70,"C",A2>=60,"D",TRUE,"F")</code>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                moduleId: 5,
+                examples: [
+                    {
+                        title: "XLOOKUP for Product Price Search",
+                        description: "Use XLOOKUP function to search for product prices and details from a product database.",
+                        formulas: ["=XLOOKUP(G2,A2:A100,B2:B100,\"Not Found\")", "=XLOOKUP(G2,A2:A100,B2:E100)", "=XLOOKUP(G2,A2:A100,B2:B100,,0,2)"],
+                        steps: [
+                            "Set up product database with ID, Name, Price, Category",
+                            "Use XLOOKUP to find price by product ID",
+                            "Return multiple columns with one XLOOKUP",
+                            "Handle errors with \"Not Found\" message",
+                            "Use approximate match for price ranges",
+                            "Search in reverse order when needed",
+                            "Combine with other functions"
+                        ],
+                        tip: "XLOOKUP is the modern replacement for VLOOKUP/HLOOKUP. It's simpler and more powerful.",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 text-center font-bold">
+                                    Product Lookup with XLOOKUP
+                                </div>
+                                <div class="p-4">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <div class="font-bold mb-2 text-sm">Product Database:</div>
+                                            <table class="w-full border-collapse text-xs">
+                                                <thead class="bg-gray-200">
+                                                    <tr>
+                                                        <th class="border p-1">ID</th>
+                                                        <th class="border p-1">Product</th>
+                                                        <th class="border p-1">Price</th>
+                                                        <th class="border p-1">Category</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="border p-1 font-mono">P-1001</td>
+                                                        <td class="border p-1">Excel Guide</td>
+                                                        <td class="border p-1 text-right">$25.00</td>
+                                                        <td class="border p-1">Books</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="border p-1 font-mono">P-1002</td>
+                                                        <td class="border p-1">Wireless Mouse</td>
+                                                        <td class="border p-1 text-right">$19.99</td>
+                                                        <td class="border p-1">Electronics</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="border p-1 font-mono">P-1003</td>
+                                                        <td class="border p-1">Desk Lamp</td>
+                                                        <td class="border p-1 text-right">$34.50</td>
+                                                        <td class="border p-1">Office</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold mb-2 text-sm">Lookup Section:</div>
+                                            <div class="border p-4 rounded-lg bg-gray-50">
+                                                <div class="mb-3">
+                                                    <label class="block text-sm font-medium mb-1">Enter Product ID:</label>
+                                                    <div class="flex">
+                                                        <input type="text" value="P-1002" class="border p-2 rounded-l-lg flex-grow font-mono">
+                                                        <button class="bg-excel-green text-white px-4 rounded-r-lg">Search</button>
+                                                    </div>
+                                                </div>
+                                                <div class="space-y-2">
+                                                    <div class="flex justify-between border-b pb-1">
+                                                        <span class="font-medium">Product:</span>
+                                                        <span>Wireless Mouse</span>
+                                                    </div>
+                                                    <div class="flex justify-between border-b pb-1">
+                                                        <span class="font-medium">Price:</span>
+                                                        <span class="font-bold">$19.99</span>
+                                                    </div>
+                                                    <div class="flex justify-between">
+                                                        <span class="font-medium">Category:</span>
+                                                        <span>Electronics</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mt-4 excel-formula p-3">
+                                                <div class="font-bold text-sm mb-1">XLOOKUP Formula:</div>
+                                                <code>=XLOOKUP(G2, A2:A100, B2:E100, "Not Found", 0, 1)</code>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                moduleId: 6,
+                examples: [
+                    {
+                        title: "Advanced Filtering with Criteria",
+                        description: "Use advanced filtering to extract specific data based on multiple criteria.",
+                        formulas: ["Advanced Filter", "Custom Criteria Range", "=AND() in criteria"],
+                        steps: [
+                            "Set up data table with headers",
+                            "Create criteria range above data",
+                            "Use Advanced Filter from Data tab",
+                            "Apply multiple conditions with AND/OR logic",
+                            "Filter to another location if needed",
+                            "Use formulas in criteria for dynamic filtering",
+                            "Combine with wildcards for text search"
+                        ],
+                        tip: "Use separate criteria ranges for OR conditions (different rows) and AND conditions (same row).",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 text-center font-bold">
+                                    Advanced Filter Example
+                                </div>
+                                <div class="p-4">
+                                    <div class="mb-4">
+                                        <div class="font-bold mb-2 text-sm">Criteria Range:</div>
+                                        <div class="border rounded-lg p-3 bg-gray-50">
+                                            <div class="grid grid-cols-3 gap-2 text-sm">
+                                                <div class="font-bold text-center p-2 bg-blue-100 rounded">Department</div>
+                                                <div class="font-bold text-center p-2 bg-blue-100 rounded">Salary ></div>
+                                                <div class="font-bold text-center p-2 bg-blue-100 rounded">Join Date</div>
+                                                <div class="text-center p-2 border rounded">Sales</div>
+                                                <div class="text-center p-2 border rounded">50000</div>
+                                                <div class="text-center p-2 border rounded">>=1/1/2020</div>
+                                            </div>
+                                            <div class="mt-2 text-xs text-gray-600">
+                                                <i class="fas fa-info-circle mr-1"></i> Filters: Sales department, salary > $50,000, joined after 2020
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="font-bold mb-2 text-sm">Filtered Results:</div>
+                                    <table class="w-full border-collapse text-xs">
+                                        <thead class="bg-excel-light-green">
+                                            <tr>
+                                                <th class="border p-1">Name</th>
+                                                <th class="border p-1">Department</th>
+                                                <th class="border p-1">Salary</th>
+                                                <th class="border p-1">Join Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="border p-1">John Smith</td>
+                                                <td class="border p-1 bg-green-50">Sales</td>
+                                                <td class="border p-1 text-right">$65,000</td>
+                                                <td class="border p-1">2021-03-15</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border p-1">Sarah Johnson</td>
+                                                <td class="border p-1 bg-green-50">Sales</td>
+                                                <td class="border p-1 text-right">$72,000</td>
+                                                <td class="border p-1">2020-08-22</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border p-1">Mike Brown</td>
+                                                <td class="border p-1 bg-green-50">Sales</td>
+                                                <td class="border p-1 text-right">$58,000</td>
+                                                <td class="border p-1">2022-01-10</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded text-sm">
+                                        <strong>Filter Types:</strong>
+                                        <ul class="mt-1 space-y-1">
+                                            <li><i class="fas fa-check text-green-600 mr-1"></i> Text Filters: Begins with, Contains, Ends with</li>
+                                            <li><i class="fas fa-check text-green-600 mr-1"></i> Number Filters: Greater than, Between, Top 10</li>
+                                            <li><i class="fas fa-check text-green-600 mr-1"></i> Date Filters: Before, After, This Month</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                moduleId: 7,
+                examples: [
+                    {
+                        title: "Conditional Formatting with Data Bars",
+                        description: "Use data bars and color scales to visually represent data values in a range.",
+                        formulas: ["Conditional Formatting Rules", "=AND()", "=$B2>100"],
+                        steps: [
+                            "Select the data range to format",
+                            "Go to Home > Conditional Formatting",
+                            "Choose Data Bars or Color Scales",
+                            "Customize colors and minimum/maximum values",
+                            "Use formula-based rules for complex conditions",
+                            "Apply icon sets for status indicators",
+                            "Manage rules with Rule Manager"
+                        ],
+                        tip: "Use relative references in formulas for row-by-row formatting and absolute references for column-based formatting.",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 text-center font-bold">
+                                    Conditional Formatting Examples
+                                </div>
+                                <div class="p-4">
+                                    <div class="mb-6">
+                                        <div class="font-bold mb-2 text-sm">Sales Performance with Data Bars:</div>
+                                        <table class="w-full border-collapse text-sm">
+                                            <thead class="bg-gray-200">
+                                                <tr>
+                                                    <th class="border p-2">Salesperson</th>
+                                                    <th class="border p-2">Q1 Sales</th>
+                                                    <th class="border p-2">Data Bar</th>
+                                                    <th class="border p-2">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="border p-2">John</td>
+                                                    <td class="border p-2 text-right font-bold">$85,000</td>
+                                                    <td class="border p-2">
+                                                        <div class="h-4 bg-gray-200 rounded-full overflow-hidden">
+                                                            <div class="h-full bg-gradient-to-r from-green-400 to-green-600" style="width: 85%"></div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="border p-2 text-center">
+                                                        <i class="fas fa-arrow-up text-green-600"></i> High
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="border p-2">Sarah</td>
+                                                    <td class="border p-2 text-right font-bold">$62,000</td>
+                                                    <td class="border p-2">
+                                                        <div class="h-4 bg-gray-200 rounded-full overflow-hidden">
+                                                            <div class="h-full bg-gradient-to-r from-yellow-400 to-yellow-600" style="width: 62%"></div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="border p-2 text-center">
+                                                        <i class="fas fa-minus text-yellow-600"></i> Medium
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="border p-2">Mike</td>
+                                                    <td class="border p-2 text-right font-bold">$45,000</td>
+                                                    <td class="border p-2">
+                                                        <div class="h-4 bg-gray-200 rounded-full overflow-hidden">
+                                                            <div class="h-full bg-gradient-to-r from-red-400 to-red-600" style="width: 45%"></div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="border p-2 text-center">
+                                                        <i class="fas fa-arrow-down text-red-600"></i> Low
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <div class="font-bold mb-2 text-sm">Color Scale Example:</div>
+                                            <div class="space-y-2">
+                                                <div class="flex items-center">
+                                                    <div class="w-4 h-4 bg-red-500 mr-2"></div>
+                                                    <span class="text-sm">Low values</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <div class="w-4 h-4 bg-yellow-500 mr-2"></div>
+                                                    <span class="text-sm">Medium values</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <div class="w-4 h-4 bg-green-500 mr-2"></div>
+                                                    <span class="text-sm">High values</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold mb-2 text-sm">Icon Set Example:</div>
+                                            <div class="space-y-2">
+                                                <div class="flex items-center">
+                                                    <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                                                    <span class="text-sm">Complete</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <i class="fas fa-exclamation-triangle text-yellow-600 mr-2"></i>
+                                                    <span class="text-sm">In Progress</span>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <i class="fas fa-times-circle text-red-600 mr-2"></i>
+                                                    <span class="text-sm">Not Started</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                moduleId: 8,
+                examples: [
+                    {
+                        title: "Interactive Dashboard with Charts",
+                        description: "Create an interactive sales dashboard with multiple chart types and hyperlinks.",
+                        formulas: ["HYPERLINK()", "SUM()", "AVERAGE()"],
+                        steps: [
+                            "Set up data tables for different metrics",
+                            "Create column chart for monthly sales",
+                            "Add pie chart for product categories",
+                            "Insert line chart for trend analysis",
+                            "Use sparklines for in-cell charts",
+                            "Add hyperlinks to detailed sheets",
+                            "Create table of contents with links"
+                        ],
+                        tip: "Use the HYPERLINK function to create clickable links: =HYPERLINK(\"#Sheet2!A1\", \"Go to Details\")",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 text-center font-bold">
+                                    Sales Dashboard Preview
+                                </div>
+                                <div class="p-4 chart-container">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                        <div class="bg-white p-4 rounded-lg shadow">
+                                            <div class="font-bold mb-3 text-blue-700">Monthly Sales Trend</div>
+                                            <div class="h-40 flex items-end space-x-2">
+                                                <div class="flex-1 flex flex-col items-center">
+                                                    <div class="w-8 bg-gradient-to-t from-blue-400 to-blue-600 rounded-t" style="height: 80%"></div>
+                                                    <div class="text-xs mt-1">Jan</div>
+                                                </div>
+                                                <div class="flex-1 flex flex-col items-center">
+                                                    <div class="w-8 bg-gradient-to-t from-blue-400 to-blue-600 rounded-t" style="height: 65%"></div>
+                                                    <div class="text-xs mt-1">Feb</div>
+                                                </div>
+                                                <div class="flex-1 flex flex-col items-center">
+                                                    <div class="w-8 bg-gradient-to-t from-blue-400 to-blue-600 rounded-t" style="height: 90%"></div>
+                                                    <div class="text-xs mt-1">Mar</div>
+                                                </div>
+                                                <div class="flex-1 flex flex-col items-center">
+                                                    <div class="w-8 bg-gradient-to-t from-green-400 to-green-600 rounded-t" style="height: 95%"></div>
+                                                    <div class="text-xs mt-1">Apr</div>
+                                                </div>
+                                                <div class="flex-1 flex flex-col items-center">
+                                                    <div class="w-8 bg-gradient-to-t from-green-400 to-green-600 rounded-t" style="height: 85%"></div>
+                                                    <div class="text-xs mt-1">May</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-lg shadow">
+                                            <div class="font-bold mb-3 text-purple-700">Product Category Share</div>
+                                            <div class="h-40 flex items-center justify-center">
+                                                <div class="relative w-32 h-32">
+                                                    <div class="absolute inset-0 rounded-full border-8 border-blue-500" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);"></div>
+                                                    <div class="absolute inset-0 rounded-full border-8 border-green-500" style="clip-path: polygon(50% 50%, 100% 0, 100% 100%, 50% 50%);"></div>
+                                                    <div class="absolute inset-0 rounded-full border-8 border-yellow-500" style="clip-path: polygon(0 0, 50% 50%, 100% 0, 0 0);"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg shadow">
+                                        <div class="font-bold mb-3 text-gray-700">Quick Links</div>
+                                        <div class="flex flex-wrap gap-2">
+                                            <a href="#" class="px-3 py-2 bg-blue-100 text-blue-800 rounded-lg text-sm hover:bg-blue-200 transition">
+                                                <i class="fas fa-chart-bar mr-1"></i> Detailed Reports
+                                            </a>
+                                            <a href="#" class="px-3 py-2 bg-green-100 text-green-800 rounded-lg text-sm hover:bg-green-200 transition">
+                                                <i class="fas fa-file-excel mr-1"></i> Export Data
+                                            </a>
+                                            <a href="#" class="px-3 py-2 bg-purple-100 text-purple-800 rounded-lg text-sm hover:bg-purple-200 transition">
+                                                <i class="fas fa-users mr-1"></i> Team Performance
+                                            </a>
+                                            <a href="#" class="px-3 py-2 bg-red-100 text-red-800 rounded-lg text-sm hover:bg-red-200 transition">
+                                                <i class="fas fa-download mr-1"></i> Download PDF
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                moduleId: 9,
+                examples: [
+                    {
+                        title: "Sales Analysis Pivot Table",
+                        description: "Create a comprehensive sales analysis using Pivot Tables with slicers and timelines.",
+                        formulas: ["Pivot Table Fields", "GETPIVOTDATA()"],
+                        steps: [
+                            "Select your data range",
+                            "Insert > Pivot Table",
+                            "Drag fields to Rows, Columns, Values",
+                            "Add filters with Slicers and Timeline",
+                            "Group dates by months/quarters",
+                            "Create calculated fields",
+                            "Format with Pivot Table Styles",
+                            "Refresh data when source updates"
+                        ],
+                        tip: "Use 'Add to Data Model' when creating Pivot Tables for advanced calculations and handling large datasets.",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 text-center font-bold">
+                                    Pivot Table Analysis
+                                </div>
+                                <div class="p-4">
+                                    <div class="mb-4">
+                                        <div class="font-bold mb-2 text-sm">Field List:</div>
+                                        <div class="border rounded-lg p-3 bg-gray-50">
+                                            <div class="grid grid-cols-2 gap-4">
+                                                <div>
+                                                    <div class="font-bold text-blue-700 mb-1">Available Fields:</div>
+                                                    <div class="space-y-1 text-sm">
+                                                        <div class="p-1 border rounded bg-white">Region</div>
+                                                        <div class="p-1 border rounded bg-white">Product</div>
+                                                        <div class="p-1 border rounded bg-white">Salesperson</div>
+                                                        <div class="p-1 border rounded bg-white">Date</div>
+                                                        <div class="p-1 border rounded bg-white">Sales Amount</div>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <div class="font-bold text-green-700 mb-1">Pivot Areas:</div>
+                                                    <div class="space-y-2 text-sm">
+                                                        <div class="border rounded p-2">
+                                                            <div class="font-medium">Rows:</div>
+                                                            <div class="p-1 bg-green-50 rounded mt-1">Region</div>
+                                                        </div>
+                                                        <div class="border rounded p-2">
+                                                            <div class="font-medium">Columns:</div>
+                                                            <div class="p-1 bg-blue-50 rounded mt-1">Product</div>
+                                                        </div>
+                                                        <div class="border rounded p-2">
+                                                            <div class="font-medium">Values:</div>
+                                                            <div class="p-1 bg-purple-50 rounded mt-1">Sum of Sales</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="font-bold mb-2 text-sm">Pivot Table Output:</div>
+                                    <table class="w-full border-collapse text-sm">
+                                        <thead class="bg-excel-light-green">
+                                            <tr>
+                                                <th class="border p-2">Region</th>
+                                                <th class="border p-2">Product A</th>
+                                                <th class="border p-2">Product B</th>
+                                                <th class="border p-2">Product C</th>
+                                                <th class="border p-2 bg-gray-100">Grand Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="border p-2 font-medium">North</td>
+                                                <td class="border p-2 text-right">$45,000</td>
+                                                <td class="border p-2 text-right">$32,000</td>
+                                                <td class="border p-2 text-right">$28,000</td>
+                                                <td class="border p-2 text-right bg-gray-50 font-bold">$105,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border p-2 font-medium">South</td>
+                                                <td class="border p-2 text-right">$52,000</td>
+                                                <td class="border p-2 text-right">$41,000</td>
+                                                <td class="border p-2 text-right">$35,000</td>
+                                                <td class="border p-2 text-right bg-gray-50 font-bold">$128,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border p-2 font-medium">East</td>
+                                                <td class="border p-2 text-right">$38,000</td>
+                                                <td class="border p-2 text-right">$29,000</td>
+                                                <td class="border p-2 text-right">$31,000</td>
+                                                <td class="border p-2 text-right bg-gray-50 font-bold">$98,000</td>
+                                            </tr>
+                                            <tr class="bg-gray-100">
+                                                <td class="border p-2 font-bold">Total</td>
+                                                <td class="border p-2 text-right font-bold">$135,000</td>
+                                                <td class="border p-2 text-right font-bold">$102,000</td>
+                                                <td class="border p-2 text-right font-bold">$94,000</td>
+                                                <td class="border p-2 text-right font-bold">$331,000</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="mt-4 p-3 bg-blue-50 border border-blue-200 rounded text-sm">
+                                        <div class="font-bold mb-1">Pivot Table Features:</div>
+                                        <ul class="grid grid-cols-2 gap-1">
+                                            <li><i class="fas fa-check text-green-600 mr-1"></i> Slicers for filtering</li>
+                                            <li><i class="fas fa-check text-green-600 mr-1"></i> Timeline for dates</li>
+                                            <li><i class="fas fa-check text-green-600 mr-1"></i> Calculated fields</li>
+                                            <li><i class="fas fa-check text-green-600 mr-1"></i> Grouping data</li>
+                                            <li><i class="fas fa-check text-green-600 mr-1"></i> Multiple summaries</li>
+                                            <li><i class="fas fa-check text-green-600 mr-1"></i> Pivot Charts</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                moduleId: 10,
+                examples: [
+                    {
+                        title: "Macro for Automated Report Formatting",
+                        description: "Record and run a macro to automatically format reports with consistent styling.",
+                        formulas: ["Macro Recording", "VBA Code"],
+                        steps: [
+                            "Enable Developer tab in Excel options",
+                            "Click Record Macro, give it a name",
+                            "Perform formatting actions (set fonts, colors, borders)",
+                            "Stop recording",
+                            "Test macro on new data",
+                            "Assign macro to a button",
+                            "Save as macro-enabled workbook (.xlsm)"
+                        ],
+                        tip: "Use relative references when recording macros if you want them to work on different data ranges.",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 text-center font-bold">
+                                    Macro Automation Example
+                                </div>
+                                <div class="p-4">
+                                    <div class="mb-4">
+                                        <div class="font-bold mb-2 text-sm">Before Macro:</div>
+                                        <div class="border p-3 rounded bg-gray-50">
+                                            <div class="text-gray-600 text-sm">Plain, unformatted data table</div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <div class="font-bold mb-2 text-sm">After Macro:</div>
+                                        <div class="border p-3 rounded bg-white">
+                                            <table class="w-full border-collapse text-sm">
+                                                <thead class="bg-excel-green text-white">
+                                                    <tr>
+                                                        <th class="border p-2">Header 1</th>
+                                                        <th class="border p-2">Header 2</th>
+                                                        <th class="border p-2">Header 3</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="border p-2">Formatted</td>
+                                                        <td class="border p-2">Formatted</td>
+                                                        <td class="border p-2">Formatted</td>
+                                                    </tr>
+                                                    <tr class="bg-gray-50">
+                                                        <td class="border p-2">Formatted</td>
+                                                        <td class="border p-2">Formatted</td>
+                                                        <td class="border p-2">Formatted</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="vba-code p-4 rounded-lg mb-3">
+                                        <div class="font-bold mb-2 text-white">Sample VBA Code:</div>
+                                        <pre class="text-sm overflow-x-auto">
+<span style="color:#569cd6">Sub</span> <span style="color:#dcdcaa">FormatReport</span>()
+    <span style="color:#569cd6">With</span> <span style="color:#9cdcfe">Selection</span>
+        .<span style="color:#9cdcfe">Font</span>.<span style="color:#9cdcfe">Name</span> = <span style="color:#ce9178">"Calibri"</span>
+        .<span style="color:#9cdcfe">Font</span>.<span style="color:#9cdcfe">Size</span> = <span style="color:#b5cea8">11</span>
+        .<span style="color:#9cdcfe">Borders</span>.<span style="color:#9cdcfe">LineStyle</span> = <span style="color:#9cdcfe">xlContinuous</span>
+        .<span style="color:#9cdcfe">HorizontalAlignment</span> = <span style="color:#9cdcfe">xlCenter</span>
+    <span style="color:#569cd6">End With</span>
+    
+    <span style="color:#dcdcaa">Range</span>(<span style="color:#ce9178">"A1:C1"</span>).<span style="color:#9cdcfe">Interior</span>.<span style="color:#9cdcfe">Color</span> = <span style="color:#b5cea8">5287936</span> <span style="color:#608b4e">' Excel Green</span>
+    <span style="color:#dcdcaa">Range</span>(<span style="color:#ce9178">"A1:C1"</span>).<span style="color:#9cdcfe">Font</span>.<span style="color:#9cdcfe">Color</span> = <span style="color:#b5cea8">16777215</span> <span style="color:#608b4e">' White</span>
+<span style="color:#569cd6">End Sub</span></pre>
+                                    </div>
+                                    <div class="flex items-center justify-center space-x-4">
+                                        <button class="px-4 py-2 bg-excel-green text-white rounded-lg hover:bg-excel-dark-green transition">
+                                            <i class="fas fa-play mr-2"></i> Run Macro
+                                        </button>
+                                        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                                            <i class="fas fa-edit mr-2"></i> Edit Macro
+                                        </button>
+                                        <button class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
+                                            <i class="fas fa-save mr-2"></i> Save Macro
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                moduleId: 13,
+                examples: [
+                    {
+                        title: "Loan EMI Calculator with Financial Functions",
+                        description: "Create a complete loan calculator using Excel's financial functions (PMT, FV, PV, NPER).",
+                        formulas: ["=PMT(rate/12, nper*12, -pv)", "=FV(rate/12, nper*12, payment)", "=NPER(rate/12, payment, -pv)", "=IPMT()", "=PPMT()"],
+                        steps: [
+                            "Set up input cells: Loan Amount, Interest Rate, Term",
+                            "Use PMT function to calculate EMI",
+                            "Create amortization schedule with PPMT and IPMT",
+                            "Calculate total interest paid",
+                            "Add scenario analysis with data tables",
+                            "Create charts for payment breakdown",
+                            "Add validation for input values"
+                        ],
+                        tip: "Divide annual interest rate by 12 and multiply years by 12 for monthly calculations in PMT function.",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 text-center font-bold">
+                                    Loan EMI Calculator
+                                </div>
+                                <div class="p-4">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <div class="font-bold mb-3 text-blue-700">Input Parameters</div>
+                                            <div class="space-y-3">
+                                                <div>
+                                                    <label class="block text-sm font-medium mb-1">Loan Amount</label>
+                                                    <div class="flex items-center border rounded-lg p-2">
+                                                        <span class="mr-2">$</span>
+                                                        <input type="number" value="25000" class="flex-grow outline-none">
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-medium mb-1">Annual Interest Rate</label>
+                                                    <div class="flex items-center border rounded-lg p-2">
+                                                        <input type="number" value="7.5" class="flex-grow outline-none">
+                                                        <span class="ml-2">%</span>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-medium mb-1">Loan Term</label>
+                                                    <div class="flex items-center border rounded-lg p-2">
+                                                        <input type="number" value="5" class="flex-grow outline-none">
+                                                        <span class="ml-2">years</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mt-4 p-3 bg-green-50 rounded-lg border">
+                                                <div class="font-bold text-green-800">Monthly EMI</div>
+                                                <div class="text-2xl font-bold text-green-700">$501.49</div>
+                                                <div class="text-sm text-gray-600">Calculated using =PMT(7.5%/12, 5*12, 25000)</div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold mb-3 text-purple-700">Payment Breakdown</div>
+                                            <div class="space-y-2 mb-4">
+                                                <div class="flex justify-between border-b pb-2">
+                                                    <span>Total Payments:</span>
+                                                    <span class="font-bold">60</span>
+                                                </div>
+                                                <div class="flex justify-between border-b pb-2">
+                                                    <span>Total Amount Paid:</span>
+                                                    <span class="font-bold">$30,089.40</span>
+                                                </div>
+                                                <div class="flex justify-between border-b pb-2">
+                                                    <span>Total Interest Paid:</span>
+                                                    <span class="font-bold text-red-600">$5,089.40</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span>Pay-off Date:</span>
+                                                    <span class="font-bold">Nov 2028</span>
+                                                </div>
+                                            </div>
+                                            <div class="h-32 flex items-end space-x-1">
+                                                <div class="flex-1 flex flex-col items-center">
+                                                    <div class="w-6 bg-gradient-to-t from-blue-400 to-blue-600 rounded-t" style="height: 70%"></div>
+                                                    <div class="text-xs mt-1">Principal</div>
+                                                </div>
+                                                <div class="flex-1 flex flex-col items-center">
+                                                    <div class="w-6 bg-gradient-to-t from-red-400 to-red-600 rounded-t" style="height: 30%"></div>
+                                                    <div class="text-xs mt-1">Interest</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 excel-formula p-3">
+                                        <div class="font-bold text-sm mb-1">Financial Formulas Used:</div>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                                            <div><code>=PMT(B2/12, B3*12, -B1)</code> <span class="text-gray-600">// Monthly payment</span></div>
+                                            <div><code>=IPMT(B2/12, 1, B3*12, -B1)</code> <span class="text-gray-600">// First month interest</span></div>
+                                            <div><code>=PPMT(B2/12, 1, B3*12, -B1)</code> <span class="text-gray-600">// First month principal</span></div>
+                                            <div><code>=FV(B2/12, B3*12, B4, -B1)</code> <span class="text-gray-600">// Future value</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            },
+            {
+                moduleId: 19,
+                examples: [
+                    {
+                        title: "Corporate Sales Dashboard",
+                        description: "Create a professional sales dashboard with KPIs, charts, and interactive elements.",
+                        formulas: ["=SUMIFS()", "=AVERAGE()", "=MAX()", "=MIN()", "Pivot Tables", "Slicers"],
+                        steps: [
+                            "Consolidate data from multiple sources",
+                            "Create summary tables with key metrics",
+                            "Design KPI cards for quick insights",
+                            "Add interactive charts with slicers",
+                            "Implement conditional formatting for alerts",
+                            "Create dynamic titles and dates",
+                            "Add navigation and filtering options"
+                        ],
+                        tip: "Use Excel Tables for your source data to ensure dashboards automatically update when new data is added.",
+                        excelPreview: `
+                            <div class="border border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-800 text-white px-4 py-2 text-center font-bold">
+                                    Corporate Sales Dashboard
+                                </div>
+                                <div class="p-4 dashboard-preview">
+                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                                        <div class="bg-white rounded-lg p-4 shadow">
+                                            <div class="text-sm text-gray-600">Total Sales</div>
+                                            <div class="text-2xl font-bold text-green-700">$1.2M</div>
+                                            <div class="text-xs text-green-600 mt-1"><i class="fas fa-arrow-up mr-1"></i> 12% vs last month</div>
+                                        </div>
+                                        <div class="bg-white rounded-lg p-4 shadow">
+                                            <div class="text-sm text-gray-600">Orders</div>
+                                            <div class="text-2xl font-bold text-blue-700">2,450</div>
+                                            <div class="text-xs text-green-600 mt-1"><i class="fas fa-arrow-up mr-1"></i> 8% vs target</div>
+                                        </div>
+                                        <div class="bg-white rounded-lg p-4 shadow">
+                                            <div class="text-sm text-gray-600">Avg. Order Value</div>
+                                            <div class="text-2xl font-bold text-purple-700">$489</div>
+                                            <div class="text-xs text-yellow-600 mt-1"><i class="fas fa-minus mr-1"></i> 2% vs target</div>
+                                        </div>
+                                        <div class="bg-white rounded-lg p-4 shadow">
+                                            <div class="text-sm text-gray-600">Customer Satisfaction</div>
+                                            <div class="text-2xl font-bold text-orange-700">4.7/5</div>
+                                            <div class="text-xs text-green-600 mt-1"><i class="fas fa-arrow-up mr-1"></i> 0.3 vs last quarter</div>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div class="bg-white rounded-lg p-4 shadow">
+                                            <div class="font-bold mb-3 text-gray-700">Sales by Region</div>
+                                            <div class="h-48 flex items-end space-x-4 justify-center">
+                                                <div class="flex flex-col items-center">
+                                                    <div class="w-10 bg-gradient-to-t from-blue-400 to-blue-600 rounded-t" style="height: 120px"></div>
+                                                    <div class="text-xs mt-2">North</div>
+                                                </div>
+                                                <div class="flex flex-col items-center">
+                                                    <div class="w-10 bg-gradient-to-t from-green-400 to-green-600 rounded-t" style="height: 150px"></div>
+                                                    <div class="text-xs mt-2">South</div>
+                                                </div>
+                                                <div class="flex flex-col items-center">
+                                                    <div class="w-10 bg-gradient-to-t from-purple-400 to-purple-600 rounded-t" style="height: 90px"></div>
+                                                    <div class="text-xs mt-2">East</div>
+                                                </div>
+                                                <div class="flex flex-col items-center">
+                                                    <div class="w-10 bg-gradient-to-t from-yellow-400 to-yellow-600 rounded-t" style="height: 80px"></div>
+                                                    <div class="text-xs mt-2">West</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white rounded-lg p-4 shadow">
+                                            <div class="font-bold mb-3 text-gray-700">Product Performance</div>
+                                            <div class="h-48 flex items-center justify-center">
+                                                <div class="relative w-40 h-40">
+                                                    <div class="absolute inset-0 rounded-full border-10 border-blue-500" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);"></div>
+                                                    <div class="absolute inset-0 rounded-full border-10 border-green-500" style="clip-path: polygon(50% 50%, 100% 0, 100% 100%, 50% 50%);"></div>
+                                                    <div class="absolute inset-0 rounded-full border-10 border-yellow-500" style="clip-path: polygon(0 0, 50% 50%, 100% 0, 0 0);"></div>
+                                                    <div class="absolute inset-0 rounded-full border-10 border-red-500" style="clip-path: polygon(0 0, 0 100%, 50% 50%, 0 0);"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-6 bg-white rounded-lg p-4 shadow">
+                                        <div class="font-bold mb-3 text-gray-700">Dashboard Controls</div>
+                                        <div class="flex flex-wrap gap-2">
+                                            <button class="px-3 py-2 bg-excel-green text-white rounded-lg text-sm hover:bg-excel-dark-green transition">
+                                                <i class="fas fa-calendar-alt mr-1"></i> Date Range
+                                            </button>
+                                            <button class="px-3 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition">
+                                                <i class="fas fa-filter mr-1"></i> Filter by Region
+                                            </button>
+                                            <button class="px-3 py-2 bg-purple-600 text-white rounded-lg text-sm hover:bg-purple-700 transition">
+                                                <i class="fas fa-download mr-1"></i> Export Report
+                                            </button>
+                                            <button class="px-3 py-2 bg-red-600 text-white rounded-lg text-sm hover:bg-red-700 transition">
+                                                <i class="fas fa-sync-alt mr-1"></i> Refresh Data
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `
+                    }
+                ]
+            }
+        ];
+
+        // Learning progress tracking
+        let learningProgress = {
+            completedModules: [],
+            viewedExamples: 0,
+            currentModule: 1,
+            currentExample: 0
+        };
+
+        // Load saved progress from localStorage
+        if (localStorage.getItem('excelLearningProgress')) {
+            learningProgress = JSON.parse(localStorage.getItem('excelLearningProgress'));
+        }
+
+        // Current module and example state
+        let currentModuleId = learningProgress.currentModule || 1;
+        let currentExampleIndex = learningProgress.currentExample || 0;
+
+        // DOM elements
+        const moduleListEl = document.getElementById('module-list');
+        const moduleTitleEl = document.getElementById('module-title');
+        const moduleDescriptionEl = document.getElementById('module-description');
+        const currentModuleNumberEl = document.getElementById('current-module-number');
+        const topicsListEl = document.getElementById('topics-list');
+        const topicsCountEl = document.getElementById('topics-count');
+        const exampleContentEl = document.getElementById('example-content');
+        const exampleCounterEl = document.getElementById('example-counter');
+        const nextExampleBtn = document.getElementById('next-example-btn');
+        const prevExampleBtn = document.getElementById('prev-example-btn');
+        const completeBtn = document.getElementById('complete-btn');
+        const overallProgressEl = document.getElementById('overall-progress');
+        const progressBarEl = document.getElementById('progress-bar');
+        const completedModulesEl = document.getElementById('completed-modules');
+        const viewedExamplesEl = document.getElementById('viewed-examples');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderModules();
+            loadModule(currentModuleId);
+            updateProgressDisplay();
+            
+            // Add event listeners
+            nextExampleBtn.addEventListener('click', nextExample);
+            prevExampleBtn.addEventListener('click', prevExample);
+            
+            // Search functionality
+            document.getElementById('module-search').addEventListener('input', function(e) {
+                filterModules(e.target.value.toLowerCase());
+            });
+        });
+
+        // Render module list in sidebar
+        function renderModules() {
+            moduleListEl.innerHTML = '';
+            
+            modules.forEach(module => {
+                const isCompleted = learningProgress.completedModules.includes(module.id);
+                const moduleElement = document.createElement('div');
+                moduleElement.className = `module-card bg-white p-4 rounded-lg cursor-pointer ${module.id === currentModuleId ? 'active-module' : ''} ${isCompleted ? 'border-green-500' : ''}`;
+                moduleElement.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center">
+                            <div class="w-6 h-6 rounded-full flex items-center justify-center mr-2 ${isCompleted ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-600'}">
+                                ${isCompleted ? '<i class="fas fa-check text-xs"></i>' : module.id}
+                            </div>
+                            <h3 class="font-semibold text-gray-800 truncate">${module.id}. ${module.title}</h3>
+                        </div>
+                        <div class="flex items-center">
+                            ${isCompleted ? '<span class="text-green-500 text-sm mr-2"><i class="fas fa-check-circle"></i></span>' : ''}
+                            <span class="text-excel-green">
+                                <i class="fas fa-chevron-right"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex flex-wrap gap-1">
+                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded">${module.topicsCount} topics</span>
+                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded">${module.examplesCount} ex</span>
+                        <span class="text-xs ${module.level === 'Beginner' ? 'bg-green-100 text-green-800' : module.level === 'Intermediate' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800'} px-2 py-1 rounded">${module.level}</span>
+                    </div>
+                `;
+                
+                moduleElement.addEventListener('click', () => {
+                    loadModule(module.id);
+                    // Update active state
+                    document.querySelectorAll('.module-card').forEach(card => {
+                        card.classList.remove('active-module');
+                    });
+                    moduleElement.classList.add('active-module');
+                });
+                
+                moduleListEl.appendChild(moduleElement);
+            });
+        }
+
+        // Filter modules based on search
+        function filterModules(searchTerm) {
+            document.querySelectorAll('.module-card').forEach((card, index) => {
+                const module = modules[index];
+                const title = module.title.toLowerCase();
+                const matches = title.includes(searchTerm) || 
+                               module.topics.some(topic => topic.toLowerCase().includes(searchTerm));
+                card.style.display = matches || searchTerm === '' ? 'block' : 'none';
+            });
+        }
+
+        // Load module content
+        function loadModule(moduleId) {
+            currentModuleId = moduleId;
+            currentExampleIndex = 0;
+            const module = modules.find(m => m.id === moduleId);
+            
+            if (!module) return;
+            
+            // Update module info
+            moduleTitleEl.textContent = module.title;
+            moduleDescriptionEl.textContent = module.description;
+            currentModuleNumberEl.textContent = module.id;
+            topicsCountEl.textContent = `${module.topicsCount} topics`;
+            
+            // Update progress tracking
+            learningProgress.currentModule = moduleId;
+            learningProgress.currentExample = 0;
+            saveProgress();
+            
+            // Update complete button
+            const isCompleted = learningProgress.completedModules.includes(moduleId);
+            completeBtn.innerHTML = isCompleted ? 
+                '<i class="fas fa-check-circle mr-1"></i> Completed' : 
+                '<i class="far fa-check-circle mr-1"></i> Mark Complete';
+            completeBtn.className = isCompleted ? 
+                'ml-auto bg-green-500 text-white text-sm font-medium px-4 py-1 rounded-full hover:bg-green-600 transition' :
+                'ml-auto bg-excel-green text-white text-sm font-medium px-4 py-1 rounded-full hover:bg-excel-dark-green transition';
+            
+            // Update topics list
+            topicsListEl.innerHTML = '';
+            module.topics.forEach((topic, index) => {
+                const topicElement = document.createElement('div');
+                topicElement.className = 'flex items-center p-3 hover:bg-gray-50 rounded-lg transition';
+                topicElement.innerHTML = `
+                    <div class="flex-shrink-0 w-8 h-8 ${index < 3 ? 'topic-badge' : 'bg-gray-200'} text-white rounded-full flex items-center justify-center font-bold mr-3">
+                        ${index + 1}
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="font-medium text-gray-800">${topic}</h4>
+                    </div>
+                    <div class="ml-2">
+                        <i class="fas fa-play-circle text-excel-green"></i>
+                    </div>
+                `;
+                
+                topicElement.addEventListener('click', () => {
+                    // Mark topic as viewed (simplified)
+                    topicElement.classList.add('bg-green-50');
+                });
+                
+                topicsListEl.appendChild(topicElement);
+            });
+            
+            // Load first example for this module
+            loadExample();
+        }
+
+        // Load example for current module
+        function loadExample() {
+            const moduleExample = moduleExamples.find(me => me.moduleId === currentModuleId);
+            const module = modules.find(m => m.id === currentModuleId);
+            
+            if (!moduleExample || !moduleExample.examples.length) {
+                // Fallback example if no specific example found
+                exampleContentEl.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fas fa-file-excel text-4xl text-excel-green mb-4"></i>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Examples Coming Soon</h4>
+                        <p class="text-gray-600 mb-4">Practical examples for this module are being prepared.</p>
+                        <div class="excel-formula p-4 rounded-lg max-w-md mx-auto">
+                            <div class="font-bold text-sm mb-1">Sample Formula:</div>
+                            <code>=SUM(A2:A100)</code> <span class="text-gray-600 ml-2">// Basic sum formula</span>
+                        </div>
+                    </div>
+                `;
+                exampleCounterEl.textContent = "Examples coming soon";
+                return;
+            }
+            
+            const example = moduleExample.examples[currentExampleIndex];
+            
+            // Update example counter
+            exampleCounterEl.textContent = `Example ${currentExampleIndex + 1} of ${moduleExample.examples.length} in this module`;
+            
+            // Build example HTML
+            let exampleHTML = `
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold text-excel-green mb-2">${example.title}</h4>
+                    <p class="text-gray-700 mb-4">${example.description}</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h5 class="font-bold text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-list-check text-excel-green mr-2"></i> Steps to Follow:
+                        </h5>
+                        <ol class="list-decimal pl-5 space-y-2 text-gray-700">
+            `;
+            
+            example.steps.forEach(step => {
+                exampleHTML += `<li class="pl-2">${step}</li>`;
+            });
+            
+            exampleHTML += `
+                        </ol>
+                    </div>
+                    <div>
+                        <h5 class="font-bold text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-code text-excel-green mr-2"></i> Key Formulas Used:
+                        </h5>
+            `;
+            
+            example.formulas.forEach(formula => {
+                exampleHTML += `<div class="excel-formula p-4 rounded-lg mb-3">
+                                    <code>${formula}</code> <span class="text-gray-600 ml-2">// ${getFormulaDescription(formula)}</span>
+                                </div>`;
+            });
+            
+            exampleHTML += `
+                    </div>
+                </div>
+            `;
+            
+            // Add Excel preview if available
+            if (example.excelPreview) {
+                exampleHTML += `
+                    <div class="mb-6">
+                        <h5 class="font-bold text-gray-700 mb-2 flex items-center">
+                            <i class="fas fa-table text-excel-green mr-2"></i> Excel Preview:
+                        </h5>
+                        ${example.excelPreview}
+                    </div>
+                `;
+            }
+            
+            // Add tip
+            exampleHTML += `
+                <div class="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                    <h5 class="font-bold text-blue-800 mb-2 flex items-center">
+                        <i class="fas fa-lightbulb text-blue-500 mr-2"></i> Pro Tip
+                    </h5>
+                    <p class="text-blue-700">${example.tip}</p>
+                </div>
+            `;
+            
+            exampleContentEl.innerHTML = exampleHTML;
+            
+            // Track example view
+            learningProgress.viewedExamples++;
+            saveProgress();
+            updateProgressDisplay();
+        }
+
+        // Get formula description
+        function getFormulaDescription(formula) {
+            const descriptions = {
+                "=B2*C2": "Calculate line total",
+                "=SUM(D2:D10)": "Calculate subtotal",
+                "=E11*0.1": "Calculate tax (10%)",
+                "=E11+E12": "Calculate grand total",
+                "Ctrl+E": "Flash Fill shortcut",
+                "Text to Columns": "Split text into columns",
+                "=$B$2*C3": "Mixed reference formula",
+                "=IF(A1>=90,\"A\",IF(A1>=80,\"B\",IF(A1>=70,\"C\",IF(A1>=60,\"D\",\"F\"))))": "Nested IF for grades",
+                "=IFS(A2>=90,\"A\",A2>=80,\"B\",A2>=70,\"C\",A2>=60,\"D\",TRUE,\"F\")": "Modern IFS function",
+                "=XLOOKUP(G2, A2:A100, B2:E100, \"Not Found\", 0, 1)": "XLOOKUP for product search",
+                "Advanced Filter": "Filter data with criteria",
+                "Conditional Formatting Rules": "Apply formatting based on conditions",
+                "=AND()": "Logical AND function",
+                "=$B2>100": "Conditional formatting formula",
+                "HYPERLINK()": "Create clickable links",
+                "SUM()": "Add numbers",
+                "AVERAGE()": "Calculate average",
+                "Pivot Table Fields": "Pivot table configuration",
+                "GETPIVOTDATA()": "Extract pivot table data",
+                "Macro Recording": "Record automation steps",
+                "VBA Code": "Visual Basic for Applications",
+                "=PMT(rate/12, nper*12, -pv)": "Calculate loan payment",
+                "=FV(rate/12, nper*12, payment)": "Calculate future value",
+                "=NPER(rate/12, payment, -pv)": "Calculate number of periods",
+                "=IPMT()": "Calculate interest portion",
+                "=PPMT()": "Calculate principal portion",
+                "=SUMIFS()": "Sum with multiple criteria",
+                "=MAX()": "Find maximum value",
+                "=MIN()": "Find minimum value",
+                "Slicers": "Pivot table filters"
+            };
+            
+            return descriptions[formula] || "Excel formula";
+        }
+
+        // Go to next example
+        function nextExample() {
+            const moduleExample = moduleExamples.find(me => me.moduleId === currentModuleId);
+            
+            if (!moduleExample || !moduleExample.examples.length) return;
+            
+            currentExampleIndex = (currentExampleIndex + 1) % moduleExample.examples.length;
+            learningProgress.currentExample = currentExampleIndex;
+            saveProgress();
+            loadExample();
+        }
+
+        // Go to previous example
+        function prevExample() {
+            const moduleExample = moduleExamples.find(me => me.moduleId === currentModuleId);
+            
+            if (!moduleExample || !moduleExample.examples.length) return;
+            
+            currentExampleIndex = (currentExampleIndex - 1 + moduleExample.examples.length) % moduleExample.examples.length;
+            learningProgress.currentExample = currentExampleIndex;
+            saveProgress();
+            loadExample();
+        }
+
+        // Mark module as complete
+        function markModuleComplete() {
+            const moduleId = currentModuleId;
+            const index = learningProgress.completedModules.indexOf(moduleId);
+            
+            if (index === -1) {
+                learningProgress.completedModules.push(moduleId);
+                completeBtn.innerHTML = '<i class="fas fa-check-circle mr-1"></i> Completed';
+                completeBtn.className = 'ml-auto bg-green-500 text-white text-sm font-medium px-4 py-1 rounded-full hover:bg-green-600 transition';
+                
+                // Update module card in sidebar
+                const moduleCards = document.querySelectorAll('.module-card');
+                if (moduleCards[moduleId - 1]) {
+                    const numberDiv = moduleCards[moduleId - 1].querySelector('.w-6.h-6');
+                    if (numberDiv) {
+                        numberDiv.className = 'w-6 h-6 rounded-full flex items-center justify-center mr-2 bg-green-500 text-white';
+                        numberDiv.innerHTML = '<i class="fas fa-check text-xs"></i>';
+                    }
+                }
+            } else {
+                learningProgress.completedModules.splice(index, 1);
+                completeBtn.innerHTML = '<i class="far fa-check-circle mr-1"></i> Mark Complete';
+                completeBtn.className = 'ml-auto bg-excel-green text-white text-sm font-medium px-4 py-1 rounded-full hover:bg-excel-dark-green transition';
+            }
+            
+            saveProgress();
+            updateProgressDisplay();
+        }
+
+        // Update progress display
+        function updateProgressDisplay() {
+            const totalModules = modules.length;
+            const completedCount = learningProgress.completedModules.length;
+            const progressPercentage = Math.round((completedCount / totalModules) * 100);
+            
+            overallProgressEl.textContent = `${progressPercentage}%`;
+            progressBarEl.style.width = `${progressPercentage}%`;
+            completedModulesEl.textContent = `${completedCount}/${totalModules}`;
+            viewedExamplesEl.textContent = learningProgress.viewedExamples;
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            localStorage.setItem('excelLearningProgress', JSON.stringify(learningProgress));
+        }
+
+        // Download practice files
+        function downloadPracticeFiles() {
+            alert('Downloading practice files... This would typically trigger a file download in a real application.');
+            // In a real app, this would be: window.location.href = '/downloads/practice-files.zip';
+        }
+    </script>
+</body>
+</html>

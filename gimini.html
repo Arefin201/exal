@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Masterclass - Complete Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        excel: {
+                            light: '#33c481',
+                            DEFAULT: '#217346', // Excel Brand Green
+                            dark: '#103f25',
+                            bg: '#f3f2f1'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        bengali: ['Hind Siliguri', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Hind Siliguri', 'Inter', sans-serif; background-color: #1d8d13; }
+        .cell-grid {
+            background-image: linear-gradient(#000000 1px, transparent 1px), linear-gradient(90deg, #e0e0e0 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <nav class="bg-excel-DEFAULT text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-file-excel text-3xl"></i>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide">Excel Masterclass</h1>
+                    <p class="text-xs opacity-90">Zero to Hero Guide</p>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="#home" class="hover:text-green-200 transition">Home</a>
+                <a href="#curriculum" class="hover:text-green-200 transition">Curriculum</a>
+                <a href="#dashboard" class="hover:text-green-200 transition">Projects</a>
+            </div>
+            <a href="#start" class="bg-white text-excel-DEFAULT px-4 py-2 rounded font-bold hover:bg-green-50 transition shadow">
+                Start Learning
+            </a>
+        </div>
+    </nav>
+
+    <header id="home" class="relative bg-white cell-grid border-b border-gray-300">
+        <div class="container mx-auto px-4 py-16 md:py-24 text-center">
+            <span class="bg-green-100 text-excel-dark px-3 py-1 rounded-full text-sm font-semibold mb-4 inline-block">
+                🚀 Complete Career Roadmap
+            </span>
+            <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                Excel শিখুন, <span class="text-excel-DEFAULT">ক্যারিয়ার গড়ুন</span>
+            </h1>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                বেসিক থেকে অ্যাডভান্সড, ডাটা অ্যানালিসিস, ড্যাশবোর্ড এবং অটোমেশন - সবকিছু একটি কমপ্লিট গাইডলাইনে।
+            </p>
+            
+            <div class="max-w-3xl mx-auto flex items-center bg-white border-2 border-excel-DEFAULT rounded-lg overflow-hidden shadow-xl transform hover:scale-105 transition duration-300">
+                <div class="bg-gray-100 px-4 py-3 border-r border-gray-300 font-bold text-gray-500">fx</div>
+                <input type="text" id="searchInput" placeholder="Search topics (e.g., Vlookup, Pivot Table, VBA)..." 
+                       class="w-full px-4 py-3 outline-none text-gray-700 text-lg placeholder-gray-400">
+                <button class="bg-excel-DEFAULT text-white px-6 py-3 hover:bg-excel-dark transition">
+                    <i class="fa-solid fa-search"></i>
+                </button>
+            </div>
+            <p class="mt-2 text-sm text-gray-500">Total 20 Modules | 200+ Topics</p>
+        </div>
+    </header>
+
+    <section id="curriculum" class="container mx-auto px-4 py-16">
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-800">কোর্স মডিউলসমূহ</h2>
+                <p class="text-gray-600 mt-2">প্রতিটি মডিউল প্র্যাকটিক্যাল উদাহরণ সহ সাজানো</p>
+            </div>
+            <div class="hidden md:block text-excel-DEFAULT text-sm font-bold">
+                <i class="fa-solid fa-layer-group"></i> All Modules
+            </div>
+        </div>
+
+        <div id="moduleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+    </section>
+
+    <section id="dashboard" class="bg-excel-dark text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold">Real-World Projects & Dashboard</h2>
+                <p class="opacity-80 mt-2">শুধু শেখা নয়, প্রফেশনাল ড্যাশবোর্ড তৈরি করা শিখুন</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+                <div class="p-6 bg-white/10 rounded-lg backdrop-blur-sm hover:bg-white/20 transition">
+                    <i class="fa-solid fa-chart-pie text-4xl mb-4 text-yellow-400"></i>
+                    <h3 class="font-bold">Sales Dashboard</h3>
+                </div>
+                <div class="p-6 bg-white/10 rounded-lg backdrop-blur-sm hover:bg-white/20 transition">
+                    <i class="fa-solid fa-users text-4xl mb-4 text-blue-400"></i>
+                    <h3 class="font-bold">HR Database</h3>
+                </div>
+                <div class="p-6 bg-white/10 rounded-lg backdrop-blur-sm hover:bg-white/20 transition">
+                    <i class="fa-solid fa-calculator text-4xl mb-4 text-green-400"></i>
+                    <h3 class="font-bold">Finance Tracker</h3>
+                </div>
+                <div class="p-6 bg-white/10 rounded-lg backdrop-blur-sm hover:bg-white/20 transition">
+                    <i class="fa-solid fa-robot text-4xl mb-4 text-purple-400"></i>
+                    <h3 class="font-bold">AI Automation</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-400 py-8 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 Excel Mastery Guide. All rights reserved.</p>
+            <p class="text-sm mt-2">Designed with <i class="fa-solid fa-heart text-red-500"></i> for Learners.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data Source (Based on your Prompt)
+        const modules = [
+            {
+                id: 1, title: "Basics & Data Handling", icon: "fa-table",
+                topics: ["Excel Interface", "Workbook এবং Worksheet কী?", "Data Input ও Cell Formatting", "Excel Shortcut Keys", "Creating Invoices", "Cut, Copy, Paste Special", "Flash Fill ও Autofill", "Freeze Panes & Split"],
+                example: "Shortcuts: Ctrl+C (Copy), Ctrl+Alt+V (Paste Special)"
+            },
+            {
+                id: 2, title: "Print & Page Setup", icon: "fa-print",
+                topics: ["Page Layout View", "Orientation, Size, Margins", "Set Print Area", "Fit Sheet to One Page", "Header/Footer, Watermarks", "Multiple Sheets Print"],
+                example: "View > Page Break Preview"
+            },
+            {
+                id: 3, title: "Cell References & Basic Functions", icon: "fa-calculator",
+                topics: ["Relative vs Absolute Reference ($A$1)", "Mixed Cell Reference", "Basic Arithmetic (+, -, *, /)", "Sum, Average, Min, Max, Count", "Rank, Upper, Lower, Proper"],
+                example: "Formula: =SUM($A$1:A10) * 15%"
+            },
+            {
+                id: 4, title: "Logic & Text Functions Mastery", icon: "fa-code-branch",
+                topics: ["IF, AND, OR, IFS, Nested IF", "CountIF, SumIFS, AverageIFS", "Left, Right, Mid, Len, Trim", "Date Functions (Today, Eomonth)", "TextJoin, TextSplit"],
+                example: "=IF(A2>=33, 'Pass', 'Fail')"
+            },
+            {
+                id: 5, title: "Lookup Functions & Dynamic Tools", icon: "fa-search",
+                topics: ["VLOOKUP, HLOOKUP", "XLOOKUP (Modern)", "Index & Match", "Choose, Offset, Take", "Real-World Examples"],
+                example: "=XLOOKUP(Lookup_val, Lookup_arr, Return_arr)"
+            },
+            {
+                id: 6, title: "Sorting, Filtering & Analysis", icon: "fa-filter",
+                topics: ["Multi-Level Sorting", "Advanced Filtering", "Custom Filters", "Grouping & Subtotals", "Goal Seek & Scenario Manager", "Sheet Protection"],
+                example: "Data > Filter > Sort by Color"
+            },
+            {
+                id: 7, title: "Conditional Formatting & Validation", icon: "fa-palette",
+                topics: ["Highlight Duplicates", "Data Bars & Color Scales", "Icon Sets", "Drop-down List Creation", "Custom Formula Validation", "Dependent Drop-down"],
+                example: "Home > Cond. Formatting > Data Bars"
+            },
+            {
+                id: 8, title: "Hyperlink & Data Visualization", icon: "fa-chart-column",
+                topics: ["Creating Hyperlinks", "Column, Line, Pie, Bar Charts", "Histogram, Waterfall Charts", "Sparklines", "Chart Design & Formatting"],
+                example: "Insert > Sparklines > Line"
+            },
+            {
+                id: 9, title: "Pivot Table & Advanced Analysis", icon: "fa-chart-simple",
+                topics: ["Creating Pivot Tables", "Slicers & Timeline", "Calculated Fields", "Pivot Charts", "Grouping Data (Dates/Numbers)", "Power Pivot Intro"],
+                example: "Insert > PivotTable > Drag Fields"
+            },
+            {
+                id: 10, title: "Excel Automation (Macro/VBA)", icon: "fa-robot",
+                topics: ["Macros কী?", "Record Macro & Run", "Buttons & Dropdowns", "VBA Overview (Basic)", "Sheet Automation"],
+                example: "Developer Tab > Record Macro"
+            },
+            {
+                id: 11, title: "Excel with AI Tools", icon: "fa-brain",
+                topics: ["Excel Ideas & Data Types", "ChatGPT for Excel Formulas", "AI দিয়ে রিপোর্ট লেখা", "Smart Lookup"],
+                example: "Prompt: 'Write an excel formula to extract email domain'"
+            },
+            {
+                id: 12, title: "Excel for HR", icon: "fa-user-tie",
+                topics: ["Employee Database", "Attendance Tracker", "Payroll Calculation", "Overtime Calculation", "Leave Management"],
+                example: "=NETWORKDAYS(Start_Date, End_Date)"
+            },
+            {
+                id: 13, title: "Excel for Accounts & Finance", icon: "fa-coins",
+                topics: ["Income & Expense Tracker", "Profit & Loss Statement", "EMI, PV, FV, NPV, IRR", "Loan Calculator"],
+                example: "=PMT(Rate/12, Nper, -Pv)"
+            },
+            {
+                id: 14, title: "Excel for Sales & Marketing", icon: "fa-bullhorn",
+                topics: ["Sales Tracker Sheet", "Target Vs Achievement Dashboard", "Sales Forecasting", "Trendline Analysis"],
+                example: "=FORECAST.LINEAR(x, known_y, known_x)"
+            },
+            {
+                id: 15, title: "Career Tips & Next Steps", icon: "fa-briefcase",
+                topics: ["Excel Jobs", "Freelancing vs Job", "Power BI & SQL Roadmap"],
+                example: "Skill: Data Analysis, Reporting"
+            },
+            {
+                id: 16, title: "Course Materials & Resources", icon: "fa-folder-open",
+                topics: ["Practice Files", "5000+ Excel Templates", "Add-Ins", "Final Exam", "Certificate"],
+                example: "Download: Practice_Sheet.xlsx"
+            },
+            {
+                id: 17, title: "Excel Tables (Corporate Essential)", icon: "fa-table-list",
+                topics: ["Convert Range to Table", "Structured References", "Dynamic Table Slicers"],
+                example: "Ctrl + T (Create Table)"
+            },
+            {
+                id: 18, title: "Data Cleaning & Preparation", icon: "fa-broom",
+                topics: ["Remove Duplicates", "Text to Columns", "Flash Fill", "Handling Missing Data"],
+                example: "Data > Remove Duplicates"
+            },
+            {
+                id: 19, title: "Dashboard Projects", icon: "fa-gauge-high",
+                topics: ["Sales Dashboard", "HR Dashboard", "Accounts Dashboard", "KPI Monitoring"],
+                example: "Interactive Charts + Slicers"
+            },
+            {
+                id: 20, title: "Error Handling & Best Practice", icon: "fa-shield-halved",
+                topics: ["Common Errors (#N/A, #VALUE!)", "IFERROR usage", "File Optimization", "Corporate Formatting Rules"],
+                example: "=IFERROR(Formula, 0)"
+            }
+        ];
+
+        const gridContainer = document.getElementById('moduleGrid');
+        const searchInput = document.getElementById('searchInput');
+
+        // Function to render cards
+        function renderModules(filterText = "") {
+            gridContainer.innerHTML = "";
+            
+            const filtered = modules.filter(m => 
+                m.title.toLowerCase().includes(filterText.toLowerCase()) || 
+                m.topics.some(t => t.toLowerCase().includes(filterText.toLowerCase()))
+            );
+
+            if(filtered.length === 0) {
+                gridContainer.innerHTML = `<div class="col-span-3 text-center py-10 text-gray-500">No modules found matching "${filterText}"</div>`;
+                return;
+            }
+
+            filtered.forEach(module => {
+                const topicsList = module.topics.slice(0, 4).map(t => `<li class="flex items-start"><i class="fa-solid fa-check text-excel-light mt-1 mr-2 text-xs"></i><span>${t}</span></li>`).join('');
+                
+                const card = `
+                    <div class="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden hover:shadow-xl transition duration-300 flex flex-col h-full group">
+                        <div class="p-6 flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="w-12 h-12 rounded-lg bg-green-50 flex items-center justify-center text-excel-DEFAULT text-xl group-hover:bg-excel-DEFAULT group-hover:text-white transition">
+                                    <i class="fa-solid ${module.icon}"></i>
+                                </div>
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Mod ${module.id}</span>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold text-gray-800 mb-3 group-hover:text-excel-DEFAULT transition">${module.title}</h3>
+                            
+                            <ul class="text-sm text-gray-600 space-y-2 mb-4">
+                                ${topicsList}
+                                ${module.topics.length > 4 ? `<li class="text-xs text-excel-DEFAULT font-semibold italic">+ ${module.topics.length - 4} more topics</li>` : ''}
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-gray-50 px-6 py-3 border-t border-gray-100">
+                            <div class="text-xs font-mono text-gray-500 bg-white border border-gray-200 p-2 rounded">
+                                <span class="text-excel-DEFAULT font-bold">Ex:</span> ${module.example}
+                            </div>
+                            <button onclick="toggleDetails(${module.id})" class="w-full mt-3 text-center text-sm font-bold text-excel-DEFAULT hover:underline">
+                                View Full Syllabus
+                            </button>
+                        </div>
+                        
+                        <div id="details-${module.id}" class="hidden fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center p-4">
+                            <div class="bg-white rounded-lg w-full max-w-lg max-h-[80vh] overflow-y-auto p-6 relative animate-fade-in-up">
+                                <button onclick="toggleDetails(${module.id})" class="absolute top-4 right-4 text-gray-500 hover:text-red-500 text-xl"><i class="fa-solid fa-times"></i></button>
+                                <h3 class="text-2xl font-bold text-excel-DEFAULT mb-4 border-b pb-2">${module.title}</h3>
+                                <ul class="space-y-2">
+                                    ${module.topics.map((t, i) => `
+                                        <li class="p-2 rounded hover:bg-green-50 border-l-4 border-transparent hover:border-excel-DEFAULT transition flex">
+                                            <span class="font-mono text-gray-400 mr-3 text-sm">${String.fromCharCode(97 + i)})</span>
+                                            ${t}
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                                <div class="mt-6 pt-4 border-t">
+                                    <p class="font-bold text-sm text-gray-500 mb-2">Example / Formula:</p>
+                                    <div class="bg-gray-800 text-green-400 font-mono p-3 rounded text-sm select-all">
+                                        ${module.example}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                gridContainer.innerHTML += card;
+            });
+        }
+
+        // Search Functionality
+        searchInput.addEventListener('input', (e) => {
+            renderModules(e.target.value);
+        });
+
+        // Toggle Modal Function
+        window.toggleDetails = function(id) {
+            const modal = document.getElementById(`details-${id}`);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Initial Render
+        renderModules();
+
+    </script>
+</body>
+</html>

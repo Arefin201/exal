@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Master - সম্পূর্ণ বাংলা গাইড</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;600;700&display=swap');
+        body { font-family: 'Noto Sans Bengali', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #10b981 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .excel-grid { background-image: linear-gradient(#e5e7eb 1px, transparent 1px), linear-gradient(90deg, #e5e7eb 1px, transparent 1px); background-size: 50px 50px; }
+        .module-card { border-left: 4px solid #3b82f6; }
+        .example-box { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: white; transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .float-animation { animation: float 3s ease-in-out infinite; }
+        .tab-active { background: #3b82f6; color: white; }
+        .modal-content { max-height: 80vh; overflow-y: auto; }
+        .topic-item { transition: all 0.2s; }
+        .topic-item:hover { background: #f0f9ff; transform: translateX(5px); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-2xl sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
+                        <path d="M14 2v6h6M10 13H8M10 17H8M16 13h-2M16 17h-2"/>
+                    </svg>
+                    <h1 class="text-3xl font-bold">Excel Master</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="nav-link hover:text-blue-200">হোম</a>
+                    <a href="#modules" class="nav-link hover:text-blue-200">মডিউল</a>
+                    <a href="#examples" class="nav-link hover:text-blue-200">উদাহরণ</a>
+                    <a href="#resources" class="nav-link hover:text-blue-200">রিসোর্স</a>
+                </div>
+                <button id="menuBtn" class="md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h2 class="text-5xl font-bold mb-6">Excel শিখুন সহজ বাংলায়</h2>
+                    <p class="text-xl mb-8 text-blue-100">Basic থেকে Advanced - ২০টি Complete Module</p>
+                    <div class="flex space-x-4">
+                        <button onclick="scrollToModules()" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-blue-50 transition">শুরু করুন</button>
+                        <button onclick="showDemo()" class="border-2 border-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition">ডেমো দেখুন</button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="float-animation">
+                        <svg class="w-64 h-64" fill="currentColor" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                            <line x1="3" y1="8" x2="21" y2="8" stroke="currentColor" stroke-width="0.5"/>
+                            <line x1="8" y1="3" x2="8" y2="21" stroke="currentColor" stroke-width="0.5"/>
+                            <line x1="13" y1="3" x2="13" y2="21" stroke="currentColor" stroke-width="0.5"/>
+                            <line x1="3" y1="13" x2="21" y2="13" stroke="currentColor" stroke-width="0.5"/>
+                            <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="0.5"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                <div class="p-6">
+                    <div class="text-5xl font-bold text-blue-600 mb-2">20</div>
+                    <div class="text-gray-600">মডিউল</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-5xl font-bold text-green-600 mb-2">250+</div>
+                    <div class="text-gray-600">টপিক</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-5xl font-bold text-purple-600 mb-2">5000+</div>
+                    <div class="text-gray-600">টেমপ্লেট</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-5xl font-bold text-orange-600 mb-2">100%</div>
+                    <div class="text-gray-600">বাংলা</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module Categories -->
+    <section class="py-16 excel-grid">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">সম্পূর্ণ কোর্স মডিউল</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <button onclick="filterModules('all')" class="tab-btn tab-active px-6 py-4 rounded-lg font-semibold transition">সব মডিউল (২০)</button>
+                <button onclick="filterModules('beginner')" class="tab-btn bg-white px-6 py-4 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition">বিগিনার (১-৫)</button>
+                <button onclick="filterModules('advanced')" class="tab-btn bg-white px-6 py-4 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition">অ্যাডভান্সড (৬-২০)</button>
+            </div>
+
+            <!-- Modules Grid -->
+            <div id="modules" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Example Section -->
+    <section id="examples" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">বাস্তব উদাহরণ সমূহ</h2>
+            <div id="examplesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="py-16 gradient-bg text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12">রিসোর্স সমূহ</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-6 text-center hover:bg-opacity-20 transition card-hover">
+                    <div class="text-5xl mb-4">📁</div>
+                    <h3 class="text-xl font-bold mb-2">Practice Files</h3>
+                    <p class="text-sm opacity-90">সব মডিউলের প্র্যাকটিস ফাইল</p>
+                </div>
+                <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-6 text-center hover:bg-opacity-20 transition card-hover">
+                    <div class="text-5xl mb-4">📋</div>
+                    <h3 class="text-xl font-bold mb-2">5000+ Templates</h3>
+                    <p class="text-sm opacity-90">রেডিমেড Excel টেমপ্লেট</p>
+                </div>
+                <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-6 text-center hover:bg-opacity-20 transition card-hover">
+                    <div class="text-5xl mb-4">✅</div>
+                    <h3 class="text-xl font-bold mb-2">Assignments</h3>
+                    <p class="text-sm opacity-90">প্রতি ক্লাসের এসাইনমেন্ট</p>
+                </div>
+                <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-xl p-6 text-center hover:bg-opacity-20 transition card-hover">
+                    <div class="text-5xl mb-4">🏆</div>
+                    <h3 class="text-xl font-bold mb-2">Certificate</h3>
+                    <p class="text-sm opacity-90">কোর্স সার্টিফিকেট</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="#" class="hover:text-blue-400 transition">Facebook</a>
+                <a href="#" class="hover:text-blue-400 transition">YouTube</a>
+                <a href="#" class="hover:text-blue-400 transition">LinkedIn</a>
+            </div>
+            <p class="text-gray-400">&copy; 2025 Excel Master. সর্বস্বত্ব সংরক্ষিত।</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            <div class="sticky top-0 bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6 rounded-t-2xl">
+                <div class="flex justify-between items-center">
+                    <h2 id="modalTitle" class="text-3xl font-bold"></h2>
+                    <button onclick="closeModal()" class="text-3xl hover:text-gray-200">&times;</button>
+                </div>
+            </div>
+            <div id="modalContent" class="p-6 modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const moduleData = {
+            1: {
+                title: "Module 1: Basics & Data Handling",
+                color: "blue",
+                level: "beginner",
+                topics: [
+                    "Excel Interface - মেনু, রিবন, ট্যাব",
+                    "Workbook এবং Worksheet কী?",
+                    "Data Input ও Cell Formatting",
+                    "Excel Shortcut Keys",
+                    "Creating Invoices or Sales Reports",
+                    "Cut, Copy, Paste, Paste Special",
+                    "Move Or Copy (Tab and Sheets)",
+                    "Insert ও Delete",
+                    "Find & Replace, Go to Special",
+                    "Flash Fill ও Autofill ব্যবহার",
+                    "Date এবং Serial No Insert টেকনিক",
+                    "Freeze Panes ও Split"
+                ],
+                example: "একটি Invoice তৈরি করুন: Product Name, Quantity, Price, Total কলাম সহ। Formula: =B2*C2 (Quantity × Price)"
+            },
+            2: {
+                title: "Module 2: Print & Page Setup",
+                color: "green",
+                level: "beginner",
+                topics: [
+                    "Page Layout View এবং Print Preview",
+                    "Orientation, Size, Margins",
+                    "Set Print Area",
+                    "Fit Sheet to One Page",
+                    "Page Break এবং Print Titles",
+                    "Header/Footer, Watermarks, Page No",
+                    "Multiple Sheets একসাথে প্রিন্ট করা"
+                ],
+                example: "রিপোর্টে Header-এ কোম্পানি লোগো এবং Footer-এ Page Number যোগ করুন। Insert > Header & Footer থেকে করুন।"
+            },
+            3: {
+                title: "Module 3: Cell References & Basic Functions",
+                color: "purple",
+                level: "beginner",
+                topics: [
+                    "Relative Cell Reference (A1, B2...)",
+                    "Absolute Cell Reference ($A$1, $B$2...)",
+                    "Mixed Cell Reference (A$1, $A1)",
+                    "Cell Reference-এর ব্যবহার কবে কোথায়?",
+                    "Practical Examples: Discount, Commission Calculation",
+                    "ফর্মুলা কীভাবে কাজ করে?",
+                    "Basic Arithmetic (+, -, *, /)",
+                    "Rand between, Sum, Average, Min, Max",
+                    "Count, Counta, Small, Large, Product",
+                    "Indirect, Rank, Upper, Lower, Proper"
+                ],
+                example: "পণ্যের মূল্য $B$1 সেলে রাখুন। বিভিন্ন Quantity-র জন্য Total: =A2*$B$1 (Absolute Reference ব্যবহার)"
+            },
+            4: {
+                title: "Module 4: Logic & Text Functions Mastery",
+                color: "red",
+                level: "advanced",
+                topics: [
+                    "IF, AND, OR, NOT, IFS",
+                    "Nested IF, SWITCH, IFERROR",
+                    "ISNUMBER, ISTEXT, ISBLANK",
+                    "SUMIF, SUMIFS, COUNTIF, COUNTIFS, AVERAGEIFS",
+                    "DSUM, DCOUNT",
+                    "CONCATENATE, LEFT, RIGHT, MID",
+                    "LEN, FIND, CLEAN, TRIM, INDIRECT",
+                    "For/For Each Loop",
+                    "MsgBox, InputBox",
+                    "VBA দিয়ে Sheet Automation",
+                    "TEXTJOIN, TEXTSPLIT, TEXTAFTER, TEXTBEFORE",
+                    "TOCOL, TOROW, BYROW, BYCOL, CHOOSECOL, CHOOSEROW",
+                    "Time Calculation and Time Function",
+                    "TODAY, NOW, YEARFRAC, DATEDIF, YEAR, MONTH, DAY",
+                    "DATE, EDATE, EOMONTH, WORKDAY.INTL, WEEKDAY"
+                ],
+                example: "বেতন গ্রেডিং: =IF(B2>50000,'High',IF(B2>30000,'Medium','Low')) - ৫০K+ = High, 30K-50K = Medium, বাকি = Low"
+            },
+            5: {
+                title: "Module 5: Lookup Functions & Dynamic Tools",
+                color: "yellow",
+                level: "advanced",
+                topics: [
+                    "LOOKUP, VLOOKUP, HLOOKUP",
+                    "XLOOKUP (Modern Excel Lookup)",
+                    "VLOOKUP and XLOOKUP Examples",
+                    "DGET Function",
+                    "INDEX and MATCH",
+                    "CHOOSE, OFFSET and TAKE",
+                    "Real-World Examples"
+                ],
+                example: "Employee ID দিয়ে নাম খুঁজুন: =VLOOKUP(101,A2:D50,2,FALSE) অথবা =XLOOKUP(101,A2:A50,B2:B50)"
+            },
+            6: {
+                title: "Module 6: Sorting, Filtering & Protection",
+                color: "indigo",
+                level: "advanced",
+                topics: [
+                    "Sorting (Single Level & Multi-Level)",
+                    "Filtering (Basic & Advanced)",
+                    "Text, Number & Date Filters",
+                    "Filter By Cell Color or Font Color",
+                    "Custom Filters with Conditions",
+                    "Grouping And Ungrouping Data",
+                    "Subtotals With Automatic Grouping",
+                    "Expand/Collapse Grouped Sections",
+                    "SUBTOTAL, GROUPBY and AGGREGATE Function",
+                    "শীট ও ওয়ার্কবুক পাসওয়ার্ড দিয়ে সুরক্ষা",
+                    "নির্দিষ্ট রেঞ্জ লক/আনলক করা",
+                    "ফর্মুলা লক করে রক্ষা করা",
+                    "What-If Analysis: Scenario Manager, Goal Seek"
+                ],
+                example: "বিক্রয় ডেটা ফিল্টার করুন: Data > Filter > Amount > Greater Than 10000 - শুধু ১০,০০০+ বিক্রয় দেখাবে"
+            },
+            7: {
+                title: "Module 7: Conditional Formatting & Validation",
+                color: "pink",
+                level: "advanced",
+                topics: [
+                    "Applying Built-In Rules",
+                    "Highlighting Duplicate & Unique Values",
+                    "Using Data Bars",
+                    "Applying Color Scales",
+                    "Utilizing Icon Sets",
+                    "Conditional Formatting with Formulas (AND, OR)",
+                    "Multiple Condition Formatting",
+                    "Managing & Clearing Rules",
+                    "Drop-down List Creation (Static & Dynamic)",
+                    "Number, Date & Text Length Restriction",
+                    "Custom Formula Validation",
+                    "Dependent Drop-down Lists",
+                    "Preventing Duplicate Entries",
+                    "Input Messages & Error Alerts",
+                    "Named Ranges for Validation"
+                ],
+                example: "Stock Alert: Conditional Formatting - যদি Stock < 10 হয় তাহলে লাল রঙ। Formula: =$B2<10"
+            },
+            8: {
+                title: "Module 8: Hyperlink & Data Visualization",
+                color: "teal",
+                level: "advanced",
+                topics: [
+                    "Hyperlink কী এবং এর ব্যবহার",
+                    "Excel-এ Hyperlink তৈরি করার পদ্ধতি",
+                    "ওয়েবসাইট, ফাইল, এবং ইমেইলে লিংক দেওয়া",
+                    "একই ফাইলে Sheet বা Cell-এ লিংক করা",
+                    "Table of Contents তৈরি করার জন্য Hyperlink ব্যবহার",
+                    "Hyperlink Edit ও Remove করা",
+                    "Column চার্ট, Line চার্ট, Pie চার্ট, Bar চার্ট",
+                    "Area চার্ট, Scatter Plot, Combo চার্ট",
+                    "Histogram, Waterfall চার্ট",
+                    "ডিজাইন ও ফরম্যাটিং: কাস্টমাইজ",
+                    "Sparklines"
+                ],
+                example: "মাসিক বিক্রয় Line Chart তৈরি করুন: Select Data > Insert > Line Chart - ট্রেন্ড দেখুন"
+            },
+            9: {
+                title: "Module 9: Pivot Table & Advanced Analysis",
+                color: "orange",
+                level: "advanced",
+                topics: [
+                    "Pivot Table Introduction",
+                    "Creating A Basic Pivot Table",
+                    "Pivot Table Field List Explained",
+                    "Rearranging Row & Column Fields",
+                    "Adding Values and Summarizing Data",
+                    "Changing Summary Functions (Sum, Count, Average)",
+                    "Grouping Data (By Date, Numbers, Or Text)",
+                    "Using Label Filters and Value Filters",
+                    "Sorting Pivot Table Data",
+                    "Using Slicers and Timeline",
+                    "Drill Down",
+                    "Show Values As",
+                    "Calculated Fields and Calculated Items",
+                    "Refreshing Pivot Table Data",
+                    "Connecting Pivot Table to Dynamic Data Range",
+                    "Using Tables as Pivot Data Source",
+                    "Creating Pivot Table from Multiple Sheets",
+                    "Creating Pivot Charts from Pivot Table",
+                    "Grouping Dates into Months, Quarters, And Years",
+                    "Using Power Pivot with Pivot Table"
+                ],
+                example: "Product-wise বিক্রয় রিপোর্ট: Row=Product, Values=Sum of Sales - প্রতিটি পণ্যের মোট বিক্রয় দেখুন"
+            },
+            10: {
+                title: "Module 10: Excel Automation",
+                color: "cyan",
+                level: "advanced",
+                topics: [
+                    "Macros কী ও কিভাবে কাজ করে?",
+                    "Macro Record",
+                    "Buttons, Dropdown",
+                    "Record Macro & Run",
+                    "VBA Overview (Basic Introduction)",
+                    "Control Groups (Buttons, Dropdown)"
+                ],
+                example: "Monthly Report Macro: Developer > Record Macro > Format Cells > Stop Recording - এখন বাটন ক্লিকে অটো ফরম্যাট হবে"
+            },
+            11: {
+                title: "Module 11: Excel-এ AI এর ব্যবহার",
+                color: "violet",
+                level: "advanced",
+                topics: [
+                    "Excel এর মধ্যে AI-চালিত ফিচারসমূহ",
+                    "Ideas, Data Types, Smart Lookup",
+                    "ChatGPT/AI Tools দিয়ে Excel Task Automation",
+                    "AI দিয়ে রিপোর্ট লেখা ও ডেটা ব্যাখ্যা"
+                ],
+                example: "Data Analysis Ideas: Select Data > Home > Analyze Data - AI automatically insights দেখাবে"
+            },
+            12: {
+                title: "Module 12: Excel for HR",
+                color: "rose",
+                level: "advanced",
+                topics: [
+                    "Employee Database তৈরি ও Maintain",
+                    "Attendance Tracker & Leave Management Sheet",
+                    "Payroll Calculation: Basic Salary, Allowance, Bonus",
+                    "Overtime Calculation",
+                    "HR-র জন্য প্রয়োজনীয় ফাংশন"
+                ],
+                example: "Payroll Sheet: Basic Salary + House Rent (40%) + Medical (10%) - Tax = Net Salary"
+            },
+            13: {
+                title: "Module 13: Excel for Accounts & Finance",
+                color: "lime",
+                level: "advanced",
+                topics: [
+                    "Income & Expense Tracker",
+                    "Monthly Budget Sheet",
+                    "Profit & Loss Statement",
+                    "EMI, PV, FV, NPV, IRR, RATE",
+                    "PMT: EMI বা কিস্তি হিসাব করা",
+                    "FV: ভবিষ্যৎ মূল্যের হিসাব",
+                    "PV: বর্তমান মূল্যের হিসাব",
+                    "NPV: নেট বর্তমান মূল্য (Investment Analysis)",
+                    "IRR: Internal Rate of Return",
+                    "RATE: কিস্তির সুদের হার নির্ণয়",
+                    "Loan Calculator তৈরির প্রজেক্ট"
+                ],
+                example: "EMI Calculator: =PMT(8%/12,60,-500000) - ৫ লাখ টাকা লোনের মাসিক কিস্তি ৮% সুদে"
+            },
+            14: {
+                title: "Module 14: Excel for Sales & Marketing",
+                color: "amber",
+                level: "advanced",
+                topics: [
+                    "Sales Tracker Sheet",
+                    "Target Vs Achievement Dashboard",
+                    "প্রয়োজনীয় ফাংশন",
+                    "Sales Forecasting Using Trendline & Chart"
+                ],
+                example: "Sales Dashboard: Target vs Actual - Chart দিয়ে performance visualize করুন"
+            },
+            15: {
+                title: "Module 15: Career Tips & Next Steps",
+                color: "sky",
+                level: "advanced",
+                topics: [
+                    "Excel দিয়ে কিভাবে চাকরি পাওয়া যায়?",
+                    "Freelancing Vs Job: কোনটা আপনার জন্য উপযোগী?",
+                    "ভবিষ্যতের জন্য করণীয়: Power BI, SQL, AI Tools"
+                ],
+                example: "LinkedIn-এ Excel Skills হাইলাইট করুন। Upwork/Fiverr-এ Data Analysis সার্ভিস দিন।"
+            },
+            16: {
+                title: "Module 16: Materials",
+                color: "emerald",
+                level: "advanced",
+                topics: [
+                    "Practice Files",
+                    "Class-Wise Assignment",
+                    "Excel Templates (5k+)",
+                    "Add-Ins",
+                    "Final Exam",
+                    "কোর্স সার্টিফিকেট"
+                ],
+                example: "সব মডিউলের Practice Files এবং 5000+ Ready-to-use Templates পাবেন।"
+            },
+            17: {
+                title: "Module 17: Excel Tables",
+                color: "fuchsia",
+                level: "advanced",
+                topics: [
+                    "Convert Range to Table",
+                    "Structured References",
+                    "Table with Pivot",
+                    "Dynamic Table"
+                ],
+                example: "Range কে Table-এ Convert করুন: Ctrl+T - Automatic formatting এবং filtering পাবেন"
+            },
+            18: {
+                title: "Module 18: Data Cleaning & Preparation",
+                color: "slate",
+                level: "advanced",
+                topics: [
+                    "Remove Duplicates",
+                    "Text to Columns",
+                    "Flash Fill",
+                    "TRIM, CLEAN",
+                    "Handling Missing Data"
+                ],
+                example: "Duplicate Remove: Data > Remove Duplicates - একই ডেটা একবারই থাকবে"
+            },
+            19: {
+                title: "Module 19: Dashboard Project",
+                color: "red",
+                level: "advanced",
+                topics: [
+                    "Sales Dashboard",
+                    "HR Dashboard",
+                    "Accounts Dashboard",
+                    "KPI Dashboard"
+                ],
+                example: "KPI Dashboard: Sales, Profit, Growth Rate - Charts এবং Sparklines দিয়ে Interactive Dashboard তৈরি করুন"
+            },
+            20: {
+                title: "Module 20: Error Handling & Best Practice",
+                color: "stone",
+                level: "advanced",
+                topics: [
+                    "Common Excel Errors (#DIV/0!, #N/A, #REF!, #VALUE!)",
+                    "File Size Optimization",
+                    "Performance Tips",
+                    "Corporate Formatting Rules"
+                ],
+                example: "Error Handle: =IFERROR(A1/B1,'Error!') - যদি Error আসে তাহলে 'Error!' দেখাবে"
+            }
+        };
+
+        const examples = [
+            {
+                title: "IF Function - গ্রেড ক্যালকুলেশন",
+                color: "blue",
+                formula: "=IF(B2>=80,'A',IF(B2>=60,'B',IF(B2>=40,'C','F')))",
+                data: [
+                    ["নাম", "নম্বর", "গ্রেড"],
+                    ["রহিম", "85", "A"],
+                    ["করিম", "65", "B"],
+                    ["সালমা", "45", "C"],
+                    ["জামাল", "30", "F"]
+                ],
+                explanation: "৮০+ = A, ৬০-৭৯ = B, ৪০-৫৯ = C, বাকি = F"
+            },
+            {
+                title: "VLOOKUP - প্রোডাক্ট প্রাইস",
+                color: "green",
+                formula: "=VLOOKUP('মোবাইল',A2:B10,2,FALSE)",
+                data: [
+                    ["প্রোডাক্ট", "মূল্য"],
+                    ["ল্যাপটপ", "৫০,০০০ টাকা"],
+                    ["মোবাইল", "২৫,০০০ টাকা"],
+                    ["মাউস", "৫০০ টাকা"]
+                ],
+                explanation: "A2:B10 রেঞ্জে 'মোবাইল' খুঁজে ২য় কলামের মূল্য দেখাবে"
+            },
+            {
+                title: "SUMIF - বিভাগ অনুযায়ী বিক্রয়",
+                color: "purple",
+                formula: "=SUMIF(A2:A10,'ইলেকট্রনিক্স',B2:B10)",
+                data: [
+                    ["বিভাগ", "পরিমাণ", "মোট"],
+                    ["ইলেকট্রনিক্স", "১০,০০০", "২৫,০০০"],
+                    ["পোশাক", "৫,০০০", ""],
+                    ["ইলেকট্রনিক্স", "১৫,০০০", ""]
+                ],
+                explanation: "শুধু 'ইলেকট্রনিক্স' বিভাগের বিক্রয় যোগ করবে"
+            },
+            {
+                title: "Pivot Table - মাসিক রিপোর্ট",
+                color: "red",
+                formula: "Insert > PivotTable",
+                data: [
+                    ["মাস", "মোট বিক্রয়"],
+                    ["জানুয়ারি", "১,৫০,০০০"],
+                    ["ফেব্রুয়ারি", "২,০০,০০০"],
+                    ["সর্বমোট", "৩,৫০,০০০"]
+                ],
+                explanation: "Row-তে মাস এবং Values-এ বিক্রয় যোগ করুন"
+            },
+            {
+                title: "INDEX-MATCH - Advanced Lookup",
+                color: "yellow",
+                formula: "=INDEX(C2:C10,MATCH('রহিম',A2:A10,0))",
+                data: [
+                    ["নাম", "বিভাগ", "বেতন"],
+                    ["রহিম", "Sales", "৩৫,০০০"],
+                    ["করিম", "HR", "৪০,০০০"]
+                ],
+                explanation: "VLOOKUP এর চেয়ে শক্তিশালী - যেকোনো কলাম থেকে ডেটা আনতে পারে"
+            },
+            {
+                title: "Conditional Formatting - Stock Alert",
+                color: "orange",
+                formula: "=$B2<10 (Formula-based formatting)",
+                data: [
+                    ["পণ্য", "Stock", "Alert"],
+                    ["চাল", "5", "🔴 Low"],
+                    ["ডাল", "50", "✅ OK"],
+                    ["তেল", "8", "🔴 Low"]
+                ],
+                explanation: "Stock ১০ এর কম হলে Red হাইলাইট"
+            },
+            {
+                title: "PMT Function - EMI Calculator",
+                color: "teal",
+                formula: "=PMT(8%/12,60,-500000)",
+                data: [
+                    ["Loan Amount", "৫,০০,০০০"],
+                    ["Interest Rate", "8% বার্ষিক"],
+                    ["Duration", "৫ বছর (৬০ মাস)"],
+                    ["Monthly EMI", "১০,১৩৭ টাকা"]
+                ],
+                explanation: "৫ লাখ টাকা লোনের মাসিক কিস্তি ৮% সুদে"
+            },
+            {
+                title: "Text Functions - Name Formatting",
+                color: "indigo",
+                formula: "=PROPER(TRIM(A2))",
+                data: [
+                    ["Raw Data", "Formatted"],
+                    ["  রহিম আহমেদ  ", "রহিম আহমেদ"],
+                    ["করিম মিয়া", "করিম মিয়া"]
+                ],
+                explanation: "Extra space remove এবং proper case করবে"
+            }
+        ];
+
+        function renderModules() {
+            const container = document.getElementById('modules');
+            container.innerHTML = '';
+            
+            Object.keys(moduleData).forEach(key => {
+                const module = moduleData[key];
+                const card = document.createElement('div');
+                card.className = `module-item bg-white rounded-xl shadow-lg p-6 card-hover module-card border-l-4 border-${module.color}-500`;
+                card.dataset.level = module.level;
+                
+                card.innerHTML = `
+                    <div class="flex items-center mb-4">
+                        <div class="bg-${module.color}-100 text-${module.color}-600 rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg">${key}</div>
+                        <h3 class="ml-4 text-xl font-bold text-gray-800">${module.title}</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">${module.topics.length} টি টপিক</p>
+                    <button onclick="showModuleDetails(${key})" class="text-${module.color}-600 font-semibold hover:text-${module.color}-800">বিস্তারিত দেখুন →</button>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function renderExamples() {
+            const container = document.getElementById('examplesGrid');
+            container.innerHTML = '';
+            
+            examples.forEach(ex => {
+                const exampleDiv = document.createElement('div');
+                exampleDiv.className = 'example-box rounded-xl p-6 shadow-lg';
+                
+                let tableHTML = '<div class="bg-white rounded-lg p-4 mb-4 font-mono text-sm border-2 border-' + ex.color + '-200">';
+                ex.data.forEach((row, idx) => {
+                    const rowClass = idx === 0 ? 'font-bold border-b-2 pb-2' : '';
+                    tableHTML += `<div class="grid grid-cols-${row.length} gap-2 mb-1 ${rowClass}">`;
+                    row.forEach(cell => {
+                        tableHTML += `<div>${cell}</div>`;
+                    });
+                    tableHTML += '</div>';
+                });
+                tableHTML += '</div>';
+                
+                exampleDiv.innerHTML = `
+                    <h3 class="text-2xl font-bold mb-4 text-${ex.color}-700">${ex.title}</h3>
+                    ${tableHTML}
+                    <div class="bg-gray-800 text-green-400 rounded-lg p-4 font-mono text-sm mb-4">
+                        ${ex.formula}
+                    </div>
+                    <p class="text-gray-700"><strong>ব্যাখ্যা:</strong> ${ex.explanation}</p>
+                `;
+                
+                container.appendChild(exampleDiv);
+            });
+        }
+
+        function showModuleDetails(moduleNum) {
+            const module = moduleData[moduleNum];
+            if (!module) return;
+            
+            const content = `
+                <div class="space-y-4">
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                        <h3 class="font-bold text-xl mb-4 text-blue-800">📚 টপিক সমূহ:</h3>
+                        <ul class="space-y-2">
+                            ${module.topics.map(topic => `
+                                <li class="flex items-start topic-item p-2 rounded">
+                                    <span class="text-blue-600 mr-2 mt-1">✓</span>
+                                    <span class="text-gray-700">${topic}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                        <h3 class="font-bold text-xl mb-2 text-green-800">💡 বাস্তব উদাহরণ:</h3>
+                        <p class="text-gray-700 leading-relaxed">${module.example}</p>
+                    </div>
+                    <div class="flex justify-center space-x-4 pt-4">
+                        <button class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition font-semibold shadow-lg">এখনই শিখুন</button>
+                        <button class="border-2 border-blue-600 text-blue-600 px-6 py-3 rounded-lg hover:bg-blue-50 transition font-semibold">Practice File ডাউনলোড</button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('modalTitle').textContent = module.title;
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        function scrollToModules() {
+            document.getElementById('modules').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showDemo() {
+            alert('🎥 ডেমো ভিডিও শীঘ্রই আসছে!\n\nএই কোর্সে আপনি পাবেন:\n✅ ২০টি Complete Module\n✅ ২৫০+ টপিক\n✅ বাস্তব উদাহরণ\n✅ Practice Files\n✅ সার্টিফিকেট');
+        }
+
+        function filterModules(level) {
+            const items = document.querySelectorAll('.module-item');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-white');
+            });
+            event.target.classList.add('tab-active');
+            event.target.classList.remove('bg-white');
+            
+            items.forEach(item => {
+                if (level === 'all' || item.dataset.level === level) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Menu toggle for mobile
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            alert('📱 Mobile menu coming soon!');
+        });
+
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Initialize
+        renderModules();
+        renderExamples();
+    </script>
+</body>
+</html>
